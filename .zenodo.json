@@ -1,0 +1,28 @@
+{
+  "title": "Chow–Künneth projectors for fourfolds with varying surface and curve factors",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-30",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "We construct self-dual rational Chow–Künneth projectors for smooth projective complex fourfolds fibred over a curve with geometrically integral generic fibre. We assume that after finite base change a product of a surface family and a curve family rationally dominates the fibration and that certain Higgs maps are injective. The singular fibres are unrestricted. For each ample rational divisor class the projectors give motivic hard Lefschetz isomorphisms and satisfy Murre’s condition (B) in every codimension and (D) outside codimension two. We lift invariant classes of degree three to classes supported on divisors. A correspondence on the relative square recovers the remaining part of degree three, with boundary errors that factor through points and curves. We also treat domination by two elliptic families and an arbitrary curve family when only one elliptic factor varies. Kummer fibrations give examples of Kodaira dimension two with arbitrarily many independent holomorphic three-forms.",
+  "keywords": [
+    "Chow–Künneth decomposition",
+    "Chow motives",
+    "fourfolds",
+    "Murre conjectures",
+    "motivic hard Lefschetz",
+    "Kummer surfaces",
+    "variations of Hodge structure"
+  ],
+  "language": "eng"
+}

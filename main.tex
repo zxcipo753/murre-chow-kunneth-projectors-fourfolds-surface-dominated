@@ -1,0 +1,1698 @@
+\documentclass[11pt,twoside,a4paper]{article}
+\usepackage[width=155mm,height=235mm,headheight=14pt,headsep=17pt,
+            hcentering,top=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{booktabs,enumitem,needspace}
+\usepackage{xcolor}
+\definecolor{linkink}{RGB}{24,44,64}
+\usepackage[unicode,colorlinks=true,allcolors=linkink,bookmarksnumbered=true,
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdftitle={Chow–Künneth projectors for fourfolds with varying surface and curve factors},
+  pdfsubject={Rational Chow motives of fourfolds over a curve},
+  pdfkeywords={Chow motives, Murre conjectures, motivic hard Lefschetz, Kummer surfaces}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Km}{Km}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tw}[1]{\langle #1\rangle}
+\newcommand{\Hbar}{\overline H}
+\newcommand{\Vsys}{\mathcal V}
+\newcommand{\homs}{\mathrm{hom}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\step}[1]{\par\medskip\noindent\textit{#1.}\enspace\ignorespaces}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt,parsep=0pt,leftmargin=*}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.35em}
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+\frenchspacing
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begingroup\centering
+  {\LARGE\bfseries\@title\par}
+  \vskip 1.1em
+  {\large\begin{tabular}[t]{c}\@author\end{tabular}\par}
+  \vskip .65em
+  {\normalsize\@date\par}
+  \endgroup\vskip .6em}
+\def\ps@paper{%
+  \def\@oddhead{\small\hfil\textsc{Chow--Künneth projectors for fourfolds}\hfil
+    \llap{\thepage}}%
+  \def\@evenhead{\small\rlap{\thepage}\hfil\textsc{Peiwei Wu and Qian Peng}\hfil}%
+  \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}
+  {-3.1ex plus -.6ex minus -.2ex}{1.35ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}
+  {-2.6ex plus -.5ex minus -.2ex}{.95ex plus .2ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\pagestyle{paper}
+
+\title{Chow--Künneth projectors for fourfolds\\[3pt]
+       with varying surface and curve factors}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We construct self-dual rational Chow--Künneth projectors for smooth projective
+complex fourfolds fibred over a curve with geometrically integral generic fibre.
+We assume that after finite base change a product of a surface family and a
+curve family rationally dominates the fibration and that certain Higgs maps
+are injective. The singular fibres are unrestricted. For each ample rational
+divisor class the projectors give motivic hard Lefschetz isomorphisms and
+satisfy Murre's condition (B) in every codimension and (D) outside codimension
+two. We lift invariant classes of degree three to classes supported on divisors.
+A correspondence on the relative square recovers the remaining part of degree
+three, with boundary errors that factor through points and curves. We also
+treat domination by two elliptic families and an arbitrary curve family when
+only one elliptic factor varies. Kummer fibrations give examples of Kodaira
+dimension two with arbitrarily many independent holomorphic three-forms.
+\end{abstract}
+
+\section{Fourfolds over a curve}\label{sec:intro}
+
+Let $f\colon X\to B$ be a surjective morphism from a smooth projective complex
+fourfold to a smooth projective curve, with geometrically integral generic
+fibre $F$. Consider the problem of cutting out $H^3(X)$ by an idempotent
+modulo rational equivalence. Correspondences from curves with a Lefschetz
+twist account for the classes supported on divisors. They miss every
+holomorphic three-form.
+
+A Kummer pencil illustrates the difficulty. Let two elliptic curves vary over
+$B$, form the associated family of Kummer surfaces, and take its fibre product
+with a family of curves over $B$. The tensor product of the two elliptic
+first cohomology systems occurs in fibre degree two. Taking first cohomology
+on the base brings this tensor into degree three of the total space.
+In the example of Section~\ref{sec:summand} a single Chow summand arising
+this way has Hodge numbers $(15,157,157,15)$ and contains all the holomorphic
+three-forms. The construction below separates this contribution from the
+classes that are already visible by restriction to a fibre.
+
+The shared parameter matters here. In Proposition~\ref{prop:examples}
+the two elliptic surfaces have fundamental line bundles of degrees $d_1,d_2$
+on a fixed curve $B$ of genus at least two. We obtain
+\[
+              \kappa(X)=2,\qquad h^{3,0}(X)=g(B)-1+d_1+d_2 .
+\]
+Both degrees can grow arbitrarily large. Although a product over $B$ provides
+the domination, no product of curves and surfaces over $\C$ rationally
+dominates these fourfolds.
+
+All Chow groups and motives have rational coefficients. Write $L$ for
+intersection with an ample rational divisor class on $X$, and $\tw{a}$ for
+a twist by the $a$th power of the Lefschetz motive. For a smooth projective
+family over a curve, $\theta$ denotes the Higgs map of its variation of Hodge
+structure evaluated at a nonzero tangent vector at a general point. We write
+$\theta^2$ for its second iterate in that direction. The ranks do not depend
+on the choice of vector.
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:main}
+Let $U'$ be a nonempty open of a finite cover of $B$. Suppose there are
+smooth projective families $Y$ of connected surfaces and $D$ of connected
+curves over $U'$ and a dominant rational map over $U'$
+\[
+           Y\times_{U'}D \dashrightarrow X\times_B U' .
+\]
+Assume that
+\begin{equation}\label{eq:higgs}
+  \theta_Y^2\colon H^{2,0}(Y_b)\longrightarrow H^{0,2}(Y_b)
+  \quad\text{is injective}
+\end{equation}
+and that at least one of the two maps
+\[
+ \theta_Y\colon H^{1,0}(Y_b)\to H^{0,1}(Y_b),\qquad
+ \theta_D\colon H^{1,0}(D_b)\to H^{0,1}(D_b)
+\]
+is injective. Zero sources are allowed. The singular fibres are unrestricted.
+
+For each $L$ there are mutually orthogonal idempotents
+$\pi_0,\ldots,\pi_8\in\CH^4(X\times X)$ summing to the diagonal, inducing
+the cohomological degree projections and satisfying $\pi_i^t=\pi_{8-i}$.
+The projected maps
+\begin{equation}\label{eq:lefschetz}
+  \pi_{8-i} L^{4-i}\pi_i\colon
+  (X,\pi_i)\tw{4-i}\longrightarrow (X,\pi_{8-i})
+  \qquad (0\le i\le 4)
+\end{equation}
+are isomorphisms of Chow motives. On $\CH^r(X)$ these projectors satisfy
+\begin{align*}
+  (\pi_i)_*\CH^r(X)&=0 &&\text{if }i<r\text{ or }i>2r,\\
+  \ker\big((\pi_{2r})_*\colon\CH^r(X)\to\CH^r(X)\big)
+     &=\CH^r(X)_{\homs} &&\text{if }r\ne2 .
+\end{align*}
+\end{theorem}
+
+Here $\CH^r(X)_{\homs}$ is the kernel of the cycle class map.
+In Murre's terminology~\cite{MuI,MuII} we prove (A), and for the system we
+construct we prove (B) and the stated part of (D). The system may depend on
+$L$. We leave open (C), the independence of the filtration, and (D) in
+codimension two. We make no assertion of multiplicativity.
+
+\begin{corollary}\label{cor:elliptic}
+The conclusions of Theorem~\ref{thm:main} hold if after finite base change
+the fibration is rationally dominated over a nonempty open by
+\[
+                         E_1\times_{U'}E_2\times_{U'}D,
+\]
+where at least one elliptic $j$-function is nonconstant and $D$ is any
+smooth projective family of connected curves. This includes smooth projective
+models over $B$ of $\Km(E_1\times_{U'}E_2)\times_{U'}D$ and their generically
+finite rational images over $B$ satisfying the standing hypotheses. The
+elliptic curves may be equal or isogenous and their discriminants may meet.
+\end{corollary}
+
+When both elliptic curves vary, the local period description gives nonzero
+elliptic Higgs maps at a general point. On
+$H^{1,0}(E_1)\otimes H^{1,0}(E_2)$ the second Higgs map is
+$2\theta_1\otimes\theta_2$, and in weight one the map for the product is
+block diagonal. The quotient by simultaneous inversion gives a degree-two
+rational map to the Kummer resolution. This proves the corollary in this
+case and also allows two families of higher-genus curves with injective
+weight-one Higgs maps. Theorem~\ref{thm:main} applies directly to a K3 pencil
+with nonzero second Higgs map and any $D$, with no finite-dimensionality
+assumption on the K3 motive.
+
+If only one elliptic curve varies, the second Higgs map vanishes on the
+Kummer line. In Section~\ref{sec:constant} we pair the moving elliptic
+system with $H^1(D_b)$ instead. Before taking the Kummer quotient, there
+may also be fixed two-forms. Section~\ref{sec:enlarge} accounts for these
+using transcendental summands of products of curves.
+
+\subsection*{Relation to earlier work}
+
+In \cite[Theorem~1 and \S\S2--4]{WP1} we used pencils and rational first
+integrals to construct projectors on complex threefolds of Kodaira dimension
+less than three and on those rationally dominated by products of curves and
+surfaces. Section~\ref{sec:generic} develops this method over the function
+field of $B$, retaining the mixed Chow identities between the two inverses.
+
+Our work on threefolds of Kodaira dimension two in positive characteristic
+\cite[Theorem~8 and \S8.1]{WP2} also treats a complex fourfold case.
+For a smooth projective complex threefold $T$, \cite[Theorem~11]{WP2}
+equates the existence of projectors satisfying (B) on $T\times\mathbf P^1$
+with the existence on $T$ of a self-dual system satisfying (B) and (D)
+with a surface description in degree two. The same section propagates
+motivic Lefschetz for a product polarization. This covers
+$Y\times\mathbf P^1$ for the Kummer threefold $Y$ of Section~\ref{sec:examples},
+since $\kappa(Y)=1$. Passing to $Y\times_B S_0$ with a varying curve factor
+and to rational images requires control of fixed classes and of absolute
+degree three. We prove the results here independently of both preprints.
+
+Müller-Stach and Saito~\cite{MS} studied relative decompositions for morphisms
+of threefolds. Tankeev's Chow--Lefschetz theorem~\cite[Theorem~2]{T15} includes
+threefolds fibred by a non-isotrivial family of K3 surfaces. In dimension
+four, Vial~\cite[Theorem~4.2 and Corollary~4.6]{V13} obtains Chow--Lefschetz
+decompositions under a maximal coniveau hypothesis outside the middle degree,
+in particular for fourfolds with representable algebraically trivial
+zero-cycles. His fibration theorem~\cite[Theorem~1]{Vi} applies in dimension
+at most four over a base of dimension at most two when the geometric general
+fibre has trivial Chow group of zero-cycles. His product-domination result
+\cite[Theorem~3.14 and Example~3.15]{V17} gives (A) and (B) for fourfolds
+rationally dominated by a product of curves. In Proposition~\ref{prop:examples}
+the nonzero $(3,0)$ part precludes coniveau one for all of $H^3$, the K3
+fibres over $S_0$ have nontrivial degree-zero Chow group, and we rule out
+domination even by a product of curves and surfaces.
+
+Scholl~\cite[Theorem~1.2.1]{Scholl} and Gordon and Murre~\cite{GM} isolate
+parabolic cohomology in modular settings. Gordon, Hanamura and
+Murre~\cite{GHM,GHMA} pass from relative to absolute decompositions for
+modular varieties. In particular \cite[Theorem~1]{GHM} assumes a reduced
+normal crossings boundary with toric components. In our setting the dimension
+of the boundary supports suffices. Tankeev proved the Lefschetz standard
+conjecture in several related situations, including elliptic surfaces paired
+with K3 pencils under degeneration and Picard-rank restrictions~\cite{T14},
+three elliptic surfaces with pairwise disjoint discriminants~\cite{T19},
+and an abelian generic threefold with bad semistable reduction somewhere
+\cite{T24}. Algebraicity of cohomological inverses in these cases leaves
+the idempotent identities modulo rational equivalence to be established.
+
+\subsection*{How the construction works}
+
+On pushing from the relative square to $X^2$, the two generic inverses
+gain one codimension. The second can thus invert $L$ in absolute degree
+three on classes coming from base degree one and fibre degree two. For
+classes restricting nontrivially to a fibre, Section~\ref{sec:fixed}
+contracts a fixed tensor against the dual of the curve system. The resulting
+variation consists of divisor classes and yields a compact lift with support.
+
+Taking closures may spoil the generic Chow identities. The errors used in
+Proposition~\ref{prop:lifting} have codimension at most three on $X^2$,
+hence at most one on a product of two fibre components. They factor through
+points and curves. Lemma~\ref{lem:ideal} bounds products of homologically
+trivial errors in this ideal, allowing a polynomial lift of all nine
+projectors. Section~\ref{sec:kummer} gives a direct inverse on Kummer
+products. Section~\ref{sec:consequences} treats twists, abelian sources and
+a monodromy criterion for two independent elliptic parameters.
+
+\section{Correspondences through curves}\label{sec:ideal}
+
+We use contravariant Chow motives with $\tw{a}$ denoting tensor product with the $a$th power
+of the Lefschetz motive. Thus realizations increase in degree by $2a$ and
+\[
+  \operatorname{Hom}(h(V)\tw{a},h(W)\tw{b})
+       =\CH^{\dim V+a-b}(V\times W).
+\]
+A correspondence of codimension $c$ out of a $d$-fold shifts cohomological degree by $2(c-d)$.
+We compose from right to left. Transposes use Poincaré duality, with the corresponding twists
+understood. Write $H^i$ for rational Betti cohomology, with complex coefficients for Hodge
+components, and $H$ for realization. We use the usual hard and weak Lefschetz theorems,
+Hodge--Riemann, the divisor theorem, resolution, and the basic operations on Chow
+groups~\cite{Fu}. For families we use the theorem of the fixed part, global invariant cycles
+and strictness for weights~\cite{De,Vo}.
+
+Let $J$ be the ideal of correspondences that factor through finite sums of twists of motives
+of points and smooth projective curves. It is stable under composition on either side and
+under transpose. Write $\equiv$ for equality modulo $J$.
+
+\begin{lemma}\label{lem:ideal}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+
+\item A correspondence pushed forward from a class of codimension at most one on a product of
+resolutions of its two supports belongs to $J$.
+
+\item In $\operatorname{End}(h(X))$ put $K=J\cap\ker H$. Then $K^{19}=0$, where the factors
+may be different.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), a codimension-zero class and the two unmixed parts of a divisor factor through
+points. A mixed divisor gives a homomorphism of the Albanese of one factor to the Picard
+variety of the other. A curve section surjects on the Albanese and this surjection splits up
+to isogeny by a polarization. The mixed map therefore factors through a Jacobian. These maps
+are induced by divisors, by the Poincaré bundle, or equivalently by the divisor theorem on the
+appropriate products. The difference with the specified divisor has zero class and lies in the
+sum of the two pulled-back Picard varieties.
+
+Proper pushforwards along the supports preserve the factorization. A cycle on a product of
+singular supports lifts to the product of their resolutions with rational coefficients by
+taking a closed point over the generic point of each component and dividing by its degree.
+
+For (b), split each pointed curve into the unit, $h^1(C)$ and a Lefschetz line. Write $(d,a)$
+for a point motive $(d=0)$ or a middle curve motive $(d=1)$, twisted by $a$, and assign it
+degree $d+2a$. A map from $(d,a)$ to $(e,b)$ of codimension $d+a-b$ vanishes if this
+codimension is less than $\max(d,e)$. Indeed a middle curve projector kills a fundamental
+class. Thus every nonzero entry satisfies
+\[
+          d+2a-e-2b=2(d+a-b)-d-e\ \ge\ |d-e|.
+\]
+Realization is faithful on equal degrees. In that case $d=e$, $a=b$ and the entries are
+scalars or homomorphisms of Jacobians up to isogeny. In a factorization of an endomorphism of
+$h(X)$ the two maps through $(d,a)$ have codimensions $4-a$ and $d+a$. Each must be at least
+$d$ to contribute. Hence $0\le a\le4-d$, so we may discard all pieces outside degrees $0$
+through $8$.
+
+Write $z_i=u_i v_i\in K$, with $v_i$ going from $X$ to a sum $Q_i$ of these objects. In
+$z_{19}\cdots z_1$ the eighteen intermediate maps $v_{i+1}u_i$ group into nine adjacent pairs.
+For instance $(v_3u_2)(v_2u_1)=v_3z_2u_1$. Each pair is therefore zero on realization. It
+strictly lowers degree. Nine such decreases are impossible. This proves the bound.
+\end{proof}
+
+\step{Images of points and curves}
+For $V$ smooth projective of dimension at least two put $T(V)=\NS(V)_{\Q}^{\perp}\subset H^2(V)$ for the pairing
+defined by an ample class. It is the smallest rational Hodge substructure containing
+$H^{2,0}(V)$, by the divisor theorem and polarization. In particular any algebraic
+endomorphism of $H^2$ acting identically on holomorphic two-forms acts identically on $T(V)$.
+
+Let $N^1H^3(V)$ denote classes supported in codimension at least one. They are exactly sums of
+images of $H^1(C)(-1)$ by algebraic correspondences. In one direction a codimension-two cycle
+on $C\times V$ projects to a proper subset of $V$. Conversely, resolve the support to a
+divisor with normal crossings on a smooth modification. By the support sequence and purity of
+the ambient cohomology, the contribution in degree three is generated by Gysin images from
+$H^1$ of the smooth components.
+
+In detail, for $n=\dim V$ the homology of the union in degree $2n-3$ maps to pure weight
+$-(2n-3)$, and in the alternating intersection complex only the single-component terms have
+this weight. Push back to $V$. Curve sections of the components supply their first cohomology
+via a polarized retraction and the divisor theorem. The analogous supported subspace in degree
+two is the divisor span.
+
+Let $E^i$ be the span in $H^i(X)$ of all images of twisted curves and points under algebraic
+correspondences. Put
+\[
+                        \Hbar^i=H^i(X)/E^i .
+\] Every correspondence respects these spaces with its degree shift, and $J$ acts as zero on
+the quotients. In degrees $0,1,7,8$ we have $E^i=H^i$, using the Picard variety and Lefschetz
+powers. In degrees two, three and four the spaces are respectively divisors, $N^1H^3$ and
+algebraic classes. The latter assertion follows because even realizations of twisted curves
+are Tate lines represented by cycles.
+
+\section{Two inverses on a threefold}\label{sec:generic}
+
+The absolute lifting argument will use the products of two inverses as well as their separate
+actions. We construct both inverses on a smooth projective threefold and prove their relations
+in Chow. We follow the pencil and first-integral arguments of~\cite[\S\S2--4]{WP1}. At the end
+of the section we explain the construction over the function field of the base.
+
+\step{The divisor inverse}
+On a smooth projective $n$-fold $V$ let $l$ be ample, or the pullback of an ample class by a
+generically finite morphism onto its image. Then $l^{n-1}:H^1\to H^{2n-1}$ is an isomorphism.
+Positivity on a dense open gives a positive Hermitian form on holomorphic one-forms. The
+inverse of $l^{n-1}$, extended by zero on all other degrees, is the class of a symmetric
+divisor on $V^2$ by the divisor theorem. Normalize the divisor by setting both axis
+restrictions against a fixed degree-one rational zero-cycle equal to zero. Call the result
+$g$. Then
+\begin{equation}\label{eq:divisor}
+  g l^{n-1}g=g.
+\end{equation}
+Indeed the difference is homologically trivial with zero axis restrictions. A divisor in
+$\Pic^0(V^2)$ is a sum of pullbacks, so the difference vanishes in Chow. We use a divisor
+class and the operator of intersection with it interchangeably.
+
+\step{The transcendental surface projector}
+For a surface $S$ we use a self-transpose projector $\tau_S$ onto $T(S)$ as in the surface
+decomposition~\cite{MuS,KMP}. Here is a construction of precisely the properties we need. Sum
+the two degree-one zero-cycle projectors, the two operators $gl,lg$ from \eqref{eq:divisor},
+and the divisor projector obtained from the inverse intersection matrix on the geometric
+divisor span. In this surface construction take $l$ ample. The sum $u$ is symmetric, belongs
+to $J$, and realizes the projection onto all degrees except $T(S)$. The proof of
+Lemma~\ref{lem:ideal}(b) with degrees $0$ through $4$ gives $(u^2-u)^{11}=0$. It applies after
+geometric base change, which suffices with rational coefficients. Taking the polynomial equal
+to one modulo $(z-1)^{11}$ and zero modulo $z^{11}$ gives a symmetric idempotent in $J$. Take
+$\tau_S$ to be its complement.
+
+It kills $\CH^0$ and divisors over any extension. For divisors its image lies in $\Pic^0$, on
+which it is zero by its degree-one action on cohomology and the Picard variety. Apply
+idempotence. For fields of definition, include a basis of geometric divisor classes over a
+finite Galois extension and average the divisor projector before taking the polynomial.
+
+We record two consequences. A divisor or codimension-zero class on $S\times W$ precomposed
+with $\tau_S$ vanishes. Indeed the projector kills the fundamental class and all divisors
+after field extension. Restrict to the generic point of $W$ and use localization, leaving for
+a divisor only pullbacks from $W$, killed as well. By transpose the same holds on the other
+side. For a sum of such surfaces with projector $\tau$ this gives
+\begin{equation}\label{eq:compression}
+  \tau a(1-\tau)b\tau=0
+\end{equation}
+for degree-preserving maps between their motives. A path through a positively twisted curve or
+point is zero on entry. Through an untwisted or negatively twisted one it is zero on exit.
+
+\subsection{The part killed by a pencil}\label{sec:pencil}
+
+From now on $V$ is a smooth projective threefold. Put $A(V)\subset H^{2,0}(V)$ equal to the
+span of images of holomorphic two-forms from products of two curves by degree-preserving
+algebraic correspondences. This space is functorial for such correspondences between
+varieties. It contains all wedges of one-forms by the curve retraction in degree one and the
+diagonal. For a nonconstant rational function $t$ put
+\[
+  W_t(V)=\{\omega\in H^{2,0}(V):dt\wedge\omega=0\}.
+\]
+
+\begin{lemma}[Two compatible inverses]\label{lem:generic}
+Let $l$ be an ample rational divisor class on $V$. If $W_t(V)+A(V)=H^{2,0}(V)$, there is a
+symmetric $g_2\in\CH^2(V^2)$ with $g_2 l g_2=g_2$, such that $g_2 l$ realizes the projection
+to $T(V)$ in degree two and is zero elsewhere. For $g_1=g$ from \eqref{eq:divisor} we may
+arrange
+\begin{equation}\label{eq:mixed}
+  g_2^2=0,\qquad g_2 l^j g_1=0\quad (0\le j\le2).
+\end{equation}
+There exists such a $t$ whenever a product of a curve and a surface rationally dominates $V$.
+\end{lemma}
+
+\begin{proof}
+We use ampleness on $V$ both for a surface section and for the polarization on $T(V)$. Only
+the divisor inverse \eqref{eq:divisor} and the projection on holomorphic forms will be used
+for a generically finite pullback of an ample class.
+
+First we construct the orthogonal projection on forms onto $W_t(V)$. Resolve $t$ by $\mu:V'\to
+V$ and take the Stein curve $C$, so $p:V'\to C$ has connected fibres. Put $l'=\mu^*l$. On its
+generic surface fibre the restriction of $l'$ is positive on a dense open, and
+\eqref{eq:divisor} gives a normalized divisor inverse. Take a symmetric closure on $V'\times_C
+V'$ and push to $(V')^2$, obtaining $G$ of codimension two.
+
+The difference $G l' G-G$ is supported on finitely many fibre squares. For clarity, compose by
+refined pullback along the middle diagonal, which has support in the relative triple product,
+and then push to the relative square. Over the smooth open the two equations identifying the
+three base coordinates are transverse. Restricting the resulting relative class to the generic
+point gives precisely the relative composition. Localization on the relative square now proves
+the support claim. The error cycle has dimension four. Each fibre square has dimension four,
+so the error is a combination of products of fibre components, each a divisor on $V'$.
+
+Consequently for $P=G l'$ the error $P^2-P$ factors through a sum of equally twisted Tate
+motives. It has a polynomial annihilator, since for a factorization $uv$ the powers are
+$u(vu)^{j-1}v$ and $vu$ is a finite rational matrix. Substituting $z^2-z$ gives an annihilator
+for $P$.
+
+On an affine smooth open $U\subset C$ the Leray sequence in degree two has only the columns
+\[
+  0\to H^1(U,R^1p_*\Q)\to H^2(V'_U)
+       \to H^0(U,R^2p_*\Q)\to0 .
+\]
+A relative correspondence acts on the graded pieces by its fibre action. Indeed one pulls back
+along the first projection over the open, cups with the cycle class and integrates along the
+second projection. All three operations preserve the base filtration. Only the component of
+base degree zero of the cycle can contribute on the associated graded, and this component is
+its restriction to the fibres.
+
+Hence $P$ acts by one on the left and zero on the right. Restriction of a compact class to the
+open loses only divisor classes. On holomorphic two-forms the image of $P$ is exactly the
+kernel of restriction to a general fibre, and it acts identically on that kernel. The kernel
+is $W_t(V)$ by the cotangent sequence. The projection is orthogonal for the Hermitian form
+from $l'$ since $G$ is symmetric.
+
+Choose the primary idempotent $e$ of $P$ at one by Chinese remaindering, adjoining the roots
+zero and one to the annihilator if necessary. Since the polynomial has zero constant term,
+$e=B_0 l'$ with $B_0$ symmetric, by reversing each alternating word. Then $C_0=B_0 l' B_0$
+satisfies $C_0 l'=e$ and $C_0 l' C_0=C_0$.
+
+We may replace $l$ by a very ample multiple on $V$ and take a smooth surface
+$i:S\hookrightarrow V'$ in the free pulled-back system, with $i_*i^*=l'$. For a positive
+integer $N$, an inverse for $Nl$ gives one for $l$ on multiplication by $N$. Put
+\[
+  q=i^* C_0 i_*,\qquad s=\tau_S q\tau_S,\qquad a_0=C_0 i_*s .
+\]
+The operators $q$ and $s$ are symmetric idempotents. Indeed $q^2=q$ follows from $C_0l' C_0=C_0$, and
+\eqref{eq:compression} gives $s^2=\tau_S q^2\tau_S=s$ and $sqs=s$. If the surface section has
+more than one component, take the sum of their motives. We have $a_0^t l'a_0=s q s=s$. On
+holomorphic two-forms $a_0$ has image $W_t(V)$, since $i^*e\omega$ is fixed by $q$ and
+$\tau_S$ and $C_0 i_*i^*e\omega=e\omega$.
+
+The error $1-\mu^*\mu_*$ has proper target support by localization over the isomorphism locus,
+and annihilates $a_0$. Indeed a map from $(S,s)$ to $h(V')$ supported on a target divisor
+lifts from a class of codimension one on $S$ times a resolution of that divisor, hence is zero
+after $s$. Thus $a=\mu_*a_0$ has $a^t l a=s$. The associated $G_0=aa^t$ has $G_0 l G_0=G_0$.
+
+\subsection{The remaining surface summands}\label{sec:additional}
+
+Choose finitely many products of curves contributing the required images from $A(V)$. Restrict
+the sources to their $\tau$ summands and postcompose by $1-G_0 l$, giving a row $u$. Now $a^t
+l u=0$. The two images lie in $T(V)$ since the transcendental sources have no Tate quotient.
+Together they contain the holomorphic two-forms, so by minimality they span $T(V)$.
+
+The symmetric matrix $w=u^t l u$ has cohomological kernel exactly $\ker H(u)$ and is
+invertible on the orthogonal complement of that kernel. Indeed the intersection forms on the
+transcendental surface pieces and the form from $l$ on $T(V)$ polarize the indicated Hodge
+structures, with the same sign convention.
+
+\step{Nilpotence on the additional sources}
+We only need finite-dimensionality for the new sources, which come from products of curves.
+The surface cut out in the pencil argument is arbitrary. For a pointed curve of genus $g$ its
+middle motive $V_1$ satisfies $\operatorname{Sym}^m V_1=0$ for $m>2g$. To see this, transfer
+the tensor product of the middle projectors followed by permutation averaging to $C^{(m)}$.
+The resulting self-transpose projector restricts to zero on adding the chosen point, as one
+sees on ordered powers.
+
+If $g>0$, the two symmetric powers are projective bundles over the Jacobian, with the smaller
+the relative hyperplane. Put $r=m-g$. By the projective bundle formula the split kernel of
+restriction is $h(\operatorname{Jac} C)\tw{r}$, obtained by subtracting the restriction of the
+last power using the lower powers. The projector factors through this kernel and, by
+transpose, through the untwisted Jacobian. In its square the intervening map from the
+untwisted Jacobian to the twisted one has codimension $g-r<0$. The genus-zero assertion
+follows from the projective line formula.
+
+Thus the tensor of two middle curve motives of genera $g,h$ has zero alternating power of
+order $4gh+1$. In the permutation algebra the first action allows diagrams of width at most
+$2g$, the second width at most $2h$, by the row symmetrizers. The sign representation under
+the diagonal action requires conjugate diagrams, giving the stated area bound.
+
+The transcendental motive of the product is a retract of this tensor, since all other pieces
+factor through points or curves and the round trip through them vanishes by the argument of
+\eqref{eq:compression}. For a sum add the bounds.
+
+If its alternating power of order $m+1$ vanishes, any homologically zero endomorphism $z$
+satisfies $z^m=0$. Insert $1\otimes z^{\otimes m}$ and trace all but the first slot. Every
+closed cycle contributes a zero scalar trace. Only the $m!$ long cycles remain, giving $(-1)^m
+m!\,z^m=0$. This is the part of the finite-dimensional motive argument~\cite{Ki} needed here.
+
+Consequently a cohomological annihilator of $w$, raised to a finite power, annihilates it in
+Chow. Split away the primary factor at zero and invert $w$ on all other primary factors, using
+a polynomial zero on the zero-primary part. Denote this symmetric generalized inverse by
+$w^\dagger$. In particular $w^\dagger w w^\dagger=w^\dagger$ in Chow. Orthogonality to $a$ now
+gives
+\[
+ B_1=G_0+u w^\dagger u^t,\qquad B_1lB_1=B_1,
+\]
+and $B_1l$ has the required realization. Write $B_1=c v c^t$ with $c$ a row out of transcendental
+surface summands and $v$ its symmetric inverse pairing on the selected source, so that $v(c^t
+l c)v=v$.
+
+\step{The mixed identities}
+Replace $c$ by $c'=(1-g_1l^2)c$. Equation~\eqref{eq:divisor} gives $g_1l^2c'=0$.
+The classes $g_1lc$ and $g_1lc'$ have codimension one on each surface times $V$, and $g_1c'$
+has codimension zero. All three vanish by the divisor and fundamental class rules. Thus
+\[
+ (c')^t l c'=(c')^t l c=c^t l c,\qquad (c')^t c'=0,
+\]
+where the last class has codimension one on a product of surfaces. Taking $g_2=c'v (c')^t$
+gives $g_2 l g_2=g_2$ and \eqref{eq:mixed}. Its realization is unchanged since $g_1l^2$ acts
+only in degree one.
+
+\subsection{Descent of the pencil and the ground field}\label{sec:descent}
+
+We justify the last assertion of Lemma~\ref{lem:generic}. Give the holomorphic two-forms the
+positive Hermitian pairing induced by $l$ and put $U_l=A(V)^\perp$. For a threefold with a
+generically finite map to $V$, use the pulled-back polarization, still positive by integration
+on the locus of maximal rank. The algebraic orthogonal projector onto $W_t$ constructed in
+Section~\ref{sec:pencil} preserves $A$ by composition of correspondences and therefore
+preserves $U_l$. It follows that
+\begin{equation}\label{eq:integrals}
+  W_t+A=H^{2,0}\quad\Longleftrightarrow\quad
+               dt\wedge U_l=0.
+\end{equation}
+For the forward direction the complementary projection sends $U_l$ into both $U_l$ and $A$.
+For this argument with a pulled-back polarization, take the generic fibre of the pencil where
+the polarization remains positive on a dense open. Positivity on that locus gives the inverse
+\eqref{eq:divisor} there. The Leray argument for $Gl'$ already gives the projection on forms,
+before any surface section is chosen. We do not apply the full lemma to this pullback.
+
+Resolve a generically finite dominant rational map $Y\times D\dashrightarrow V$ to $r:Z\to V$.
+On the product the pure surface forms are killed by wedging with the differential of any
+nonconstant function from $Y$. The mixed forms belong to $A$, and these properties persist on
+$Z$ by birational invariance of holomorphic forms and graph pullback. Thus such a function
+kills $U_{r^*l}$ in \eqref{eq:integrals}. By the projection formula $r^*U_l\subset U_{r^*l}$,
+since $r_*A(Z)\subset A(V)$.
+
+At the generic point let $W$ be the linear subspace of differentials $\lambda$ satisfying
+$\lambda\wedge U_l=0$. Its annihilator is a space of derivations. These extend uniquely to a
+finite separable function field extension and their common annihilator extends by scalars. All
+these extended derivations kill our nonconstant function upstairs.
+
+Differentiating its monic minimal polynomial shows that they kill every coefficient, since the
+differentiated polynomial has lower degree. Some coefficient is nonconstant. It gives $t$
+downstairs satisfying \eqref{eq:integrals}. This finishes Lemma~\ref{lem:generic}.
+\end{proof}
+
+\step{The ground field}
+In using Lemma~\ref{lem:generic} on $F$ over $k=\C(B)$ we require the relations over $k$, not
+just on one closed fibre. We construct the cycles over the generic point. Use a countable
+algebraically closed field of definition for the varieties, maps, polarizations and chosen
+finite covers. The generic point of the resulting curve embeds over this field into $\C$ at a
+very general complex point. One can compute the geometric cohomology by this embedding and
+comparison.
+
+For smooth projective families, divisors and their classes at such a point are the geometric
+generic ones. Indeed the Hilbert schemes are countable unions of finite-type schemes, and the
+divisor class is locally constant on a connected parameter stratum. After discarding the
+images of nondominant strata and taking a finite multisection of a dominant one, its class is
+defined after finite extension. Equivalently one uses invariance of the geometric
+Néron--Severi group under algebraically closed extension.
+
+The normalized inverse \eqref{eq:divisor} is defined over the required field. The
+cohomological inverse is uniquely specified by the polarization, also in geometric $\ell$-adic
+cohomology, and the divisor class is represented over a finite extension by the preceding
+observation. Average its conjugates and normalize the axes with a rational zero-cycle of
+degree one. The construction of the transcendental projector uses the same point and Picard
+splittings and the inverse intersection matrix on geometric divisors, with conjugates
+included~\cite{KMP}.
+
+In \eqref{eq:integrals} take a nonconstant function on the surface defined over the finite
+extension giving the domination. Take its minimal polynomial directly over the original
+function field of the threefold. After complex embedding its roots come from the conjugate
+covers. Each root satisfies the same differential condition by the preceding argument on its
+cover. Hence all coefficients satisfy that condition even if the polynomial factors after
+extending constants. At least one coefficient is nonconstant over the base since the function
+is transcendental over the constants. This gives the pencil over the original field.
+
+For the curve-product sources one may use all finite extensions, viewing varieties over finite
+extensions as varieties over the ground field. Geometrically this takes all conjugates. To see
+that enough maps are available, spread any product of curves and cycle over a finite-type
+parameter scheme over the geometric field, with target fixed. After shrinking to a smooth
+connected parameter space the image of the map on rational cohomology is constant in the
+constant target by parallel transport. The image on holomorphic forms is its $(2,0)$ part by
+strictness. A closed point thus suffices, and only finitely many images are needed.
+
+The matrix construction is then performed over the ground field, including all conjugates
+before taking polynomials. The trace argument can be checked over an algebraic closure. Chow
+identities descend with rational coefficients by spreading a rational equivalence,
+specializing to a closed point of a nonempty open and applying finite transfer. Finally extend
+the constructed cycles to $\C(B)$. Shrinking the parameter open makes their fibre actions maps
+of local systems. This proves the required generic identities and their realization on a
+smooth open.
+
+\section{From fibre inverses to absolute projectors}\label{sec:absolute}
+
+The criterion below separates the generic Chow identities from the two restriction statements
+needed on the total space. Let $\rho_i$ denote restriction from $X$ to a very general smooth
+fibre $F_b$. Put $l=L|_F$, using the same notation for a divisor and its intersection
+operator.
+
+\begin{proposition}[Absolute lifting]\label{prop:lifting}
+Suppose the generic threefold admits symmetric $g_i\in\CH^i(F^2)$ for $i=1,2$, with
+\[
+ g_1l^2g_1=g_1,\qquad g_2lg_2=g_2
+\]
+and the vanishings \eqref{eq:mixed}. Suppose $g_1l^2$ realizes the projection to $H^1(F_b)$
+and $g_2l$ the projection to $T(F_b)$ in degree two, each acting by zero in the other degrees.
+Suppose also that
+\begin{equation}\label{eq:restriction}
+  \rho_2(H^{2,0}(X))=0,\qquad
+ \rho_3(H^3(X))=\rho_3(N^1H^3(X)).
+\end{equation}
+Then the conclusions of Theorem~\ref{thm:main} hold.
+\end{proposition}
+
+The second equality in \eqref{eq:restriction} requires an actual supported
+lift. Vanishing of the restriction on three-forms alone would give less.
+
+\begin{proof}
+Take symmetric closures of $g_1,g_2$ on $X\times_B X$ and push to $X^2$, writing the results
+as $A,D_0$ of codimensions two and three. Use $D_0$ for this operator to distinguish it from
+the curve family $D$. In the quotient by $J$ we have
+\begin{equation}\label{eq:boundary}
+  \begin{gathered}
+     A L^2 A\equiv A,\qquad D_0 L D_0\equiv D_0,\qquad
+     A^2\equiv0,\qquad D_0^2\equiv0,\\
+     D_0 A\equiv0,\qquad D_0 L A\equiv0,\qquad D_0 L^2 A\equiv0 .
+  \end{gathered}
+\end{equation}
+We check the relations before pushing to $X^2$. The refined composition of
+Section~\ref{sec:pencil} gives a representative on the relative square for each difference.
+Its generic restriction is zero by the hypotheses and the dimension vanishing $g_1^2=0$.
+Localization on the relative square therefore puts each error on finitely many fibre squares.
+
+Every fibre is a Cartier divisor in $X$. Even for reducible or nonreduced fibres, a product of
+two components has dimension six. A cycle of absolute codimension $c$ supported there lifts to
+codimension $c-2$ on the product of the resolutions. For instance $D_0 L^2 A$ has codimension
+$3+2+2-4=3$. The seven computations are
+\[
+\begin{array}{@{}l*{7}{c}@{}}
+\toprule
+ \text{Error}& AL^2A-A&D_0LD_0-D_0&A^2&D_0^2&D_0A&D_0LA&D_0L^2A\\
+\midrule
+ c   & 2&3&0&2&1&2&3\\
+ c-2 & 0&1&-2&0&-1&0&1\\
+\bottomrule
+\end{array}
+\]
+Negative codimension gives zero, and Lemma~\ref{lem:ideal}(a) applies in codimensions zero and
+one. The same calculation covers the transposed relations. A general degree-preserving error
+would have $c=4$ and could give a codimension-two cycle on the boundary product. This is why
+we work with the inverse correspondences first.
+
+\subsection{Which absolute degrees are recovered?}\label{sec:leray}
+
+Shrink to a smooth connected affine open $U\subset B$. For $i=2,3$ there is an exact sequence
+\begin{equation}\label{eq:leray}
+  0\longrightarrow H^1(U,R^{i-1}f_*\Q)
+ \longrightarrow H^i(X_U)
+ \longrightarrow H^0(U,R^i f_*\Q)\longrightarrow0 .
+\end{equation}
+Indeed an affine smooth curve has cohomological dimension one for local systems. A flat
+section vanishing at one point vanishes identically. By \eqref{eq:restriction} and the
+rational Hodge structure description of $T(X)$, restriction of $T(X)$ belongs to the left
+column for $i=2$. There $A L^2$ acts as identity by \eqref{eq:divisor}. The boundary
+contributes only divisor classes. Thus $A L^2$ acts as identity on $\Hbar^2$.
+
+For $i=3$ take $x\in H^3(X)$. By \eqref{eq:restriction} choose $s\in N^1H^3(X)$ with
+$\rho_3(s)=\rho_3(x)$. Then $(x-s)|_{X_U}$ belongs to the left term of \eqref{eq:leray}. On
+that term $D_0L$ acts by the projector onto the transcendental part of $R^2 f_*\Q$.
+
+To see why the complementary part has support, choose a basis of the geometric generic divisor
+space over a finite extension. After shrinking $U$ it spreads to relative divisors on a finite
+étale cover. Their polarization matrix is nonsingular and their span descends to a local
+subsystem $V_{\mathrm{alg}}$. Divisor classes appearing only at special fibres do not affect
+this subsystem. On the cover a class in $H^1(U,V_{\mathrm{alg}})$ becomes a sum of base
+classes times these divisor classes. Its image in the middle term of \eqref{eq:leray} is the
+sum of the corresponding cup products by compatibility of the Leray filtration with products.
+It vanishes off the union of the divisors. Normalized trace gives support on their images
+downstairs.
+
+Consequently $(1-D_0L)(x-s)$ is supported on the closures of these divisors and the omitted
+fibres. Section~\ref{sec:ideal} puts it in $N^1H^3(X)$. Since $D_0L$ preserves that space, we
+obtain
+\begin{equation}\label{eq:quotient}
+  A L^2=1\ \text{on }\Hbar^2,\qquad
+       D_0 L=1\ \text{on }\Hbar^3.
+\end{equation}
+More precisely, the part of the left term used here is
+\[
+ \frac{\operatorname{res}_U(\ker\rho_3)}
+      {\operatorname{res}_U(N^1H^3(X)\cap\ker\rho_3)}
+ \ \simeq\ \Hbar^3 .
+\]
+Indeed \eqref{eq:restriction} gives surjectivity onto the quotient, and the kernel of
+restriction to $X_U$ is supported on the omitted fibres. Thus \eqref{eq:quotient} concerns the
+image of compact classes modulo supported classes. The full open-curve group can be larger.
+For a pure weight-two local system $\Vsys$ as above and a smooth point $x_0\in U$, the residue
+sequence gives
+\[
+ H^1(U\smallsetminus\{x_0\},\Vsys)/
+ H^1(U,\Vsys)\simeq\Vsys_{x_0}(-1),
+\]
+since $H^2(U,\Vsys)=0$. The quotient has weight four, whereas $H^3(X)$ is pure of weight three.
+
+Hard Lefschetz makes $L^2:\Hbar^2\to\Hbar^6$ and $L:\Hbar^3\to\Hbar^5$ surjective. By
+\eqref{eq:quotient} they are isomorphisms. In particular
+\begin{equation}\label{eq:supported}
+  E^6=L^2 E^2,\qquad E^5=L E^3 .
+\end{equation}
+For example if $Lx\in E^5$, then $D_0 Lx\in E^3$ and \eqref{eq:quotient} implies $x\in E^3$.
+This proves \eqref{eq:supported} before we invoke duality on the quotients.
+
+The pairing between $E^i$ and $E^{8-i}$ is perfect. For divisors this is the index theorem. In
+degree three $E^3$ contains the nondegenerate summand $L H^1$ and the remaining primitive
+sub-Hodge structure is polarized. In the middle degree $L E^2$ is nondegenerate. If $x\in E^4$
+is orthogonal to $L E^2$, write $Lx=L^2y$ with $y\in E^2$ by \eqref{eq:supported}. Pairing
+with $E^2$ forces $y=0$, so $x$ is primitive. The primitive algebraic part has definite
+pairing. The other cases are immediate. Hence the quotients identify with the orthogonal
+complements of $E$, preserved by every correspondence since the transposes preserve $E$ too.
+
+We check all other degrees to exclude an unintended action on the middle cohomology. On the
+quotients only degrees two through six can occur. The shift of $A$ is $-4$, leaving only the
+inverse from six to two. The shift of $D_0$ is $-2$. The component from six to four is zero
+since $L^2 A=1$ in degree six and $D_0 L^2 A\equiv0$. Its transpose from four to two vanishes
+by perfect duality. The remaining component is the inverse from five to three. This also
+checks the effect on degree four, where algebraic classes need not exhaust the cohomology.
+
+\subsection{Orthogonality and a finite polynomial}\label{sec:orthogonal}
+
+The following calculations are in the quotient by $J$ until the lifting step. If $p^2=p$,
+$q=p^t$ and $qp=0$, put
+\begin{equation}\label{eq:pair}
+  p'=p-\tfrac12 p q,\qquad q'=q-\tfrac12 p q .
+\end{equation}
+Then $p',q'$ are orthogonal transposed idempotents, since $pq$ is symmetric, $(pq)^2=0$,
+$p(pq)=(pq)q=pq$ and $(pq)p=q(pq)=0$. For $p=G L^m$, $G^t=G$, $G L^m G=G$, $G^2=0$, the map
+$q' L^m p'$ has inverse $G$ in the two corners. Indeed $p'G=G=Gq'$ and
+\[
+    Gq'L^mp'=pp'=p',\qquad q'L^mp'G=q'q=q'.
+\]
+
+Apply \eqref{eq:pair} to $p=A L^2$. Call the resulting pair $p_2,p_6$ and put $R=1-p_2-p_6$.
+By \eqref{eq:boundary}, $R D_0=D_0 R=D_0$. In the corner with unit $R$, apply \eqref{eq:pair}
+with $G=D_0$ and the symmetric operator $R L R$ in place of $L$. Thus the second pair starts
+from $p=D_0LR$. The pair $p_3,p_5$ has the required projected inverse $D_0$. With $p_4$ the
+complement and $p_i=0$ for $i=0,1,7,8$, we have orthogonal residues. Section~\ref{sec:leray}
+verifies their respective degree actions on $\Hbar$.
+
+\step{Restoring the images of points and curves}
+It remains to prescribe the action on $E^i$. For $i=0,1,2,3$ take a surjective row $u$ on
+$E^i$ from a sum of pure Tate or twisted middle curve motives in degree $i$. Such rows exist
+by the descriptions in Section~\ref{sec:ideal}. Equip the source with its standard perfect
+pairing of weight $i$. With this identification let $w=u^t L^{4-i}u$. Its realized kernel is
+exactly that of $u$ because the image pairing is perfect. This kernel is nondegenerate for the
+source polarization. Thus the inverse of $w$ on the orthogonal complement, extended by zero,
+is a polynomial in the realized $w$. Represent it by that polynomial and write $G_i=u
+w^\dagger u^t$ with the same pairing conventions. Then $e_i=G_i L^{4-i}$ and $e_{8-i}=e_i^t$
+represent projections onto $E^i,E^{8-i}$, with inverse $G_i$ between the paired spaces.
+
+In degree four use the inverse intersection matrix of a basis of algebraic classes to obtain a
+symmetric $e_4$. All these cycles lie in $J$, and their stated identities at this stage are
+only cohomological.
+
+\step{Lifting the residues}
+Choose transposed representatives of $p_i$ for $i\ne4$. With $e=\sum e_i$ let
+\[
+  d_i=(1-e)p_i(1-e)+e_i,\qquad
+ Z=\sum_{i\ne4}(i-4)d_i,\qquad P(z)=\prod_{j=-4}^4(z-j).
+\]
+Then $Z^t=-Z$ and $Z$ acts by $i-4$ on $H^i$. Its residues give $P(Z)\in J$, and its
+realization gives $P(Z)\in\ker H$. Lemma~\ref{lem:ideal}(b) proves
+\begin{equation}\label{eq:nilpotent}
+  P(Z)^{19}=0
+\end{equation}
+in rational Chow. Let $b_i(z)$ be the Chinese remainder class equal to one modulo
+$(z-i+4)^{19}$ and zero modulo the other eight powers. Set $\pi_i=b_i(Z)$.
+Equation~\eqref{eq:nilpotent} proves all idempotence, orthogonality and sum identities. The
+substitution $z\mapsto-z$ exchanges $b_i$ and $b_{8-i}$. In the quotient by $J$, $Z$ is the
+sum of the orthogonal residues $p_i$ with coefficients $i-4$. Thus $\pi_i$ has residue $p_i$,
+including at $i=4$.
+
+For \eqref{eq:lefschetz}, take representatives $A,D_0$ for $i=2,3$ and zero for $i=0,1$.
+Compress on both sides by $1-e$, add $G_i$ and sandwich between $\pi_i$ on the left and
+$\pi_{8-i}$ on the right. This is inverse on realization and modulo $J$. The left and right
+inverse errors have nineteenth power zero by Lemma~\ref{lem:ideal}(b), with equal twists
+cancelled. Finite geometric sums give actual left and right inverses, necessarily equal. For
+$i=4$ the map is the identity in its corner.
+
+\step{Action on Chow groups}
+On $\CH^0$ only index zero acts. On $\Pic^0_{\Q}$ only index one acts by functoriality and
+faithfulness of the first cohomology of abelian varieties up to isogeny. On divisors modulo
+$\Pic^0$ only index two acts. Idempotence then kills every other index on divisors and makes
+the index-two image inject into cohomology.
+
+By \eqref{eq:lefschetz} the index-$i$ part in codimension $r$ for $i<4$ identifies with the
+index-$(8-i)$ part in codimension $r+4-i$, giving zero for $r>i$. In codimension two the
+indices $5,6,7,8$ reduce to indices $3,2,1,0$ in codimensions $1,0,-1,-2$ respectively. In
+codimension three indices seven and eight vanish and index six reduces to index two on
+divisors. In codimension four index eight is detected by degree. Thus the index-$2r$ image
+injects into cohomology for $r=0,1,3,4$. Every other projector has homologically trivial image
+in codimension $r$, proving the assertions.
+\end{proof}
+
+\section{Fixed third cohomology of a surface times a curve}\label{sec:fixed}
+
+We now verify \eqref{eq:restriction}. The absence of a $(3,0)$ part in weight three would give
+only a Hodge-theoretic constraint. We need a class on the total space supported on a divisor.
+The following argument produces the support before descending to $X$.
+
+Work first over a connected smooth open $U'$ of the curve of the finite cover. Let $P$ be a
+smooth projective compactification of the family $Y\times_{U'}D$, with a morphism to the
+complete base. In local-system notation put
+\[
+  V=R^2 y_*\Q,\qquad W=R^1 d_*\Q
+\]
+for the two structure morphisms $y,d$ over $U'$. Denote by $I$ the fixed part of $V\otimes W$.
+It is a constant subvariation of Hodge structure by the theorem of the fixed
+part~\cite[\S4.1]{De}, applied to the Künneth summand of the smooth projective family.
+
+\begin{lemma}[Contraction of the fixed part]\label{lem:contract}
+Under \eqref{eq:higgs} every section of $I$ becomes, after finite étale base change and
+shrinking, a sum of products of relative divisor classes on $Y$ and fixed first cohomology
+classes on $D$.
+\end{lemma}
+
+\begin{proof}
+Contract the $W$ factor of $I\subset V\otimes W$ by evaluation to obtain a morphism of
+variations
+\begin{equation}\label{eq:contraction}
+  I\otimes W^\vee\longrightarrow V.
+\end{equation}
+The source has weight $3-1=2$ and zero iterated Higgs map of length two. Indeed the Higgs
+field of $I$ is zero, and the dual of a weight-one variation has just two adjacent Hodge
+indices. By strictness the image, a rational subvariation, also has zero iterated map. Its
+$(2,0)$ part must vanish by \eqref{eq:higgs}, and complex conjugation eliminates $(0,2)$. Thus
+the image $V'$ is of type $(1,1)$.
+
+The monodromy of $V'$ is finite. A polarization on the variation in degree two is obtained by
+separating the relatively ample line from the primitive part and choosing the appropriate
+signs. On $V'$ it is definite, and monodromy preserves a full lattice. Trivialize $V'$ by a
+finite étale cover.
+
+Each basis element becomes a relative divisor class after possibly a further finite cover. To
+see this, at a very general point apply the divisor theorem, express the divisor as a rational
+combination of effective divisors and spread by the Hilbert-scheme argument of
+Section~\ref{sec:descent}. Transport in the trivial subsystem gives the specified class. After
+shrinking, closures give actual divisors.
+
+By linear algebra $I\subset V'\otimes W$, since all contractions land in $V'$. In the flat
+basis of $V'$ the coefficients of each fixed tensor are fixed elements of $W$. This proves the
+result.
+\end{proof}
+
+\begin{lemma}\label{lem:fixed}
+Under the hypotheses on $\theta$ in Theorem~\ref{thm:main}, restriction from $P$ to a general
+fibre kills holomorphic two-forms, and restriction of $H^3(P)$ has the same image as
+restriction of $N^1H^3(P)$.
+\end{lemma}
+
+\begin{proof}
+In weight two the only contributions to $(2,0)$ are $H^{2,0}(Y_b)$ and $H^{1,0}(Y_b)\otimes
+H^{1,0}(D_b)$. A fixed subvariation has zero Higgs field. The first contribution to its top
+piece vanishes by \eqref{eq:higgs}. In the mixed contribution the two terms of the Higgs map
+land in distinct direct summands, of types $(0,1)\otimes(1,0)$ and $(1,0)\otimes(0,1)$.
+Injectivity on at least one factor excludes this contribution as well. This proves the first
+assertion.
+
+In weight three the three Künneth positions are
+\[
+  H^3(Y_b),\qquad H^2(Y_b)\otimes H^1(D_b),\qquad
+ H^1(Y_b)\otimes H^2(D_b).
+\]
+The first is the product of a relative polarization with $H^1(Y_b)$ by hard Lefschetz for
+surfaces. The last uses a relative degree-one rational zero-cycle on the curve, obtained by
+normalizing a relative polarization. In both positions an invariant class is a product of a
+relative divisor with a fixed class of degree one. Lemma~\ref{lem:contract} supplies exactly
+this description for the middle position after finite base change.
+
+For precision, pass to one finite cover where all divisors used are defined. The fixed
+degree-one classes lift to compact cohomology on smooth projective models of the corresponding
+families by global invariant cycles. Pull to a smooth compactification of the product
+dominating the base change of $P$, resolving off the smooth open. Multiply by the closures of
+the divisor classes there. These compact degree-three classes have divisor support. Push down
+and divide by the covering degree. Over a general point the pushforward sums the lifts over
+the sheets, and the original fixed tensor is recovered on each sheet. This gives the second
+assertion on $P$.
+\end{proof}
+
+\subsection{Passing to a rational image}\label{sec:images}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Resolve the rational map in Theorem~\ref{thm:main} to
+\[
+  P\xleftarrow{\ \mu\ }Z
+                        \xrightarrow{\ r\ }X
+\]
+over $B$, with $\mu$ birational and $r$ generically finite of degree $n$. After shrinking the
+base, restrictions of the maps on cohomology are the fibrewise operations, with a sum over
+sheets for trace. For $x\in H^i(X)$ put $b=\mu_*r^*x$. Then
+\begin{equation}\label{eq:trace}
+  nx=r_*\mu^*b+r_*(1-\mu^*\mu_*)r^*x .
+\end{equation}
+The second term has proper support since it vanishes over the isomorphism locus before pushing
+and $r$ is generically finite. It belongs to $N^1H^3(X)$ in degree three. In type $(2,0)$ it
+is zero.
+
+Lemma~\ref{lem:fixed} applied to $b$ proves the first assertion of \eqref{eq:restriction}. For
+degree three replace $b$ by the compact divisor-supported class with the same restriction
+supplied by Lemma~\ref{lem:fixed}. Pullback and pushforward of this class in \eqref{eq:trace}
+still give an element of $N^1H^3(X)$ by the curve description. The difference restricts to
+zero, proving the second assertion of \eqref{eq:restriction}.
+
+The geometric generic domination gives the threefold hypothesis of Lemma~\ref{lem:generic}.
+Its construction over the original ground field was explained in Section~\ref{sec:descent}.
+Proposition~\ref{prop:lifting} now proves Theorem~\ref{thm:main}. This argument passes
+restrictions through the rational map. It never assumes that absolute Chow projectors descend
+along a generically finite map.
+\end{proof}
+
+\section{The degree-three correspondence for a Kummer pencil}\label{sec:kummer}
+
+The inverse underlying Corollary~\ref{cor:elliptic} takes a simple form when the generic fibre
+is itself $F=S\times D$, with $S=\Km(E_1\times E_2)$. Work over the field of the parameter
+curve. Write $p:F\to S$ for projection and $m=\deg(l|_{\{\eta_S\}\times D})$. Let
+$a=p^*\tau_S$. Then $a^t l a=m\tau_S$ by projection formula. With $g_1$ the normalized inverse
+of $l^2$ in degree one, put
+\begin{equation}\label{eq:kummer}
+  \begin{aligned}
+ a'&=(1-g_1 l^2)a, & g_2&=\frac{1}{m}a'(a')^t,\\
+ D_0&=\iota_*\,\overline{g_2}\in\CH^3(X^2), &
+ \iota&\colon X\times_B X\hookrightarrow X^2 .
+ \end{aligned}
+\end{equation}
+The bar on $g_2$ denotes a symmetric closure on the relative square. The identities in
+Section~\ref{sec:additional} apply to $a'$. Since $H^1(S)=0$ and the extra degree-two class of
+$D$ is a divisor, $a'$ supplies precisely $T(F)$ on realization.
+Equations~\eqref{eq:boundary}, \eqref{eq:pair} and \eqref{eq:nilpotent} turn \eqref{eq:kummer}
+into the absolute Chow projector. In particular $D_0$ is a degree-lowering correspondence,
+while $\pi_3$ has codimension four.
+
+\step{A product formula}
+On this direct product the correction in \eqref{eq:kummer} can be omitted with a compatible
+choice of $g_1$. Let $q:F\to D$ be projection. Since $\Pic^0(S)=0$, the mixed divisor group is
+zero and $l=p^*H+q^*M$ with $d=\deg(H^2)$ and $m=\deg M$ both positive. This splitting holds
+with rational coefficients over the field of definition by restriction against degree-one
+rational zero-cycles on the two factors. Take $o=M/m$ and $\epsilon=\Delta_D-o\times D-D\times
+o$. Then
+\begin{equation*}\tag{16a}\label{eq:product}
+  g_1=d^{-1}q^*\epsilon q_*,\qquad
+         g_2=m^{-1}(p\times p)^*\tau_S.
+\end{equation*}
+Indeed $q_* l^2 q^*=d$ gives \eqref{eq:divisor} and the first formula realizes the required
+inverse. In $\epsilon q_* l^2p^*\tau_S$ the $H^2$ term factors through the fundamental class
+of $D$, killed by $\epsilon$. The $2HM$ term contains the divisor $H$ precomposed with
+$\tau_S$ and is zero. There is no $M^2$ term. Thus $a'=a$ in Chow. The second formula follows
+by $aa^t=p^*\tau_S p_*$. The normalization of Section~\ref{sec:additional} avoids needing this
+product calculation for a general rational image.
+
+\step{The moving tensor}
+Write $e_i$ for the structure map of $E_i$ over the smooth open. Blow up the relative
+two-torsion of $E_1\times E_2$ and divide by simultaneous inversion. Rationally, the quotient
+pulls back to the invariant part by the degree and group-sum graph identities. The exceptional
+directions and the two axis directions in degree two are divisor classes. The remaining system
+is
+\[
+  \Vsys=R^1 e_{1*}\Q
+                           \otimes R^1 e_{2*}\Q .
+\]
+Remove also the generic divisor subsystem of $\Vsys$, for instance the class furnished by an
+isogeny. By \eqref{eq:leray}--\eqref{eq:quotient}, $D_0L$ acts as the identity on the part of
+the remaining first cohomology that comes from compact degree-three classes after subtraction
+of supported lifts, modulo supported classes. In particular
+\begin{equation}\label{eq:forms}
+  D_0 L\omega=\omega\qquad
+                     (\omega\in H^{3,0}(X)).
+\end{equation}
+Indeed the difference belongs to $N^1H^3$ and is holomorphic. For equal elliptic factors the
+exterior-square line is algebraic, and the moving symmetric square is retained. No
+decomposition treating the two coordinates as independent parameters has been made.
+
+\subsection{One elliptic factor constant}\label{sec:constant}
+
+Suppose $E$ varies, $E_0$ is constant and the source of the domination is $\Km(E\times
+E_0)\times_B D$. A constant $j$ becomes a constant elliptic curve after a finite cover, which
+is allowed. The second Higgs map on the Kummer top line is now zero. We verify the two parts
+of \eqref{eq:restriction} using different sources.
+
+In degree two use the Kummer source. The K3 has no first cohomology, so the only holomorphic
+two-forms on the threefold fibre come from the K3. Their first Higgs map is injective, since
+it is $\theta_E\otimes1$ on the top line of $H^1(E)\otimes H^1(E_0)$. Thus the fixed part has
+no top component and \eqref{eq:trace} gives the first condition.
+
+In degree three use the cover $E\times_B D\times E_0$, putting the constant factor last. The
+only position not already handled by a relative degree-one divisor on one of the curves is the
+triple tensor. If $V_E,W,V_0$ denote the first cohomology systems in this order, its fixed
+part is
+\[
+  (V_E\otimes W)^{\pi_1}\otimes V_0 .
+\]
+The first factor is a rational Hodge structure of type $(1,1)$. Indeed its fixed top component
+vanishes by injectivity of $\theta_E\otimes1$ into the first of the two direct summands of the
+mixed Higgs target. The divisor theorem on $E_b\times D_b$, spread and trace as in
+Lemmas~\ref{lem:contract} and~\ref{lem:fixed}, now give the required support. Use
+\eqref{eq:trace} again. The threefold inverse follows from domination by the three curves, so
+Proposition~\ref{prop:lifting} finishes the proof.
+
+The change of pairing is necessary for this argument. If $D=E$, the diagonal component in
+$V_E\otimes W$ tensored with $V_0$ contributes fixed classes. Contracting against $W^\vee$
+instead can have image the entire moving $V_E\otimes V_0$, which contains a holomorphic
+two-form. The divisor is visible on $E_b\times D_b$.
+
+\subsection{Retaining fixed two-forms on an unquotiented product}\label{sec:enlarge}
+
+For the product $E\times_B D\times E_0$ before taking the Kummer quotient, the proof in degree
+three still works. The first condition in \eqref{eq:restriction} can fail. For example a fixed
+one-form on $D$ times one on $E_0$ need not vanish on the fibre. We give the modification of
+Proposition~\ref{prop:lifting} which accounts for these forms.
+
+Enlarge $J$ to $J^+$ by allowing also twists of $(S,\tau_S)$ for $S$ a product of two curves.
+Denote the corresponding image spaces by $E_+^i$. In addition to the previous generators these
+contain all images of the transcendental cohomology of such products, in the appropriate even
+degrees. Keep the generic inverses and the second condition of \eqref{eq:restriction},
+replacing the first by
+\begin{equation*}\tag{17a}\label{eq:larger}
+  \rho_2(H^2(X))=\rho_2(E_+^2).
+\end{equation*}
+Then the conclusions of Proposition~\ref{prop:lifting} still hold. The exponent in the new
+lifting argument depends on a factorization, so \eqref{eq:nilpotent} needs a separate
+justification with that exponent.
+
+\step{Nilpotence for a given factorization}
+Every element $z$ of $J^+\cap\ker H$ in the endomorphism ring of $h(X)$ is nilpotent. Write
+$z=uv$ with intermediate sum $Q$ of the allowed pure pieces. For a point, a middle curve or a
+transcendental surface assign respectively $d=0,1,2$ and degree $d+2a$ after twist $a$. A
+nonzero map to a piece of dimension $e$ and twist $b$ must have
+\[
+  d+a-b\ge\max(d,e).
+\]
+This follows from the fundamental class and divisor vanishings in Sections~\ref{sec:ideal}
+and~\ref{sec:generic} on either side. The degree drop is at least $|d-e|$, exactly as in
+Lemma~\ref{lem:ideal}. Equality of the two degrees forces $a=b$ and $d=e$. Only degrees from
+zero to eight can contribute to $uv$, since a nonzero round trip requires $4-a\ge d$ and
+$d+a\ge d$.
+
+Now $(vu)^2=vzu$ is zero on realization. Its diagonal blocks at fixed degree are zero for the
+point and curve entries and nilpotent for the surface entries by the alternating-power
+argument of Section~\ref{sec:additional}. The latter applies to the entire finite sum at that
+degree. If $m\ge1$ bounds all these nilpotence exponents, then $(vu)^{2m}$ strictly lowers
+degree and
+\[
+               z^{18m+1}=u(vu)^{18m}v=0 .
+\]
+This proves individual nilpotence. The exponent may depend on $Q$.
+
+\step{Lifting in the larger ideal}
+The relations \eqref{eq:boundary} persist modulo $J^+$. For \eqref{eq:quotient} in degree two,
+first subtract a class supplied by \eqref{eq:larger} and use \eqref{eq:leray} as before. The
+odd spaces are unchanged. Thus \eqref{eq:supported} holds for the enlarged spaces. The proof
+of perfect duality in Section~\ref{sec:leray} still works. In degree two the enlarged space
+contains the ample line and its primitive part is polarized. In degree four the orthogonal
+complement of $L E_+^2$ within $E_+^4$ is primitive by \eqref{eq:supported}, and the pairing
+on this sub-Hodge structure is nondegenerate by Hodge--Riemann.
+
+Finally, for the realization corrections in Section~\ref{sec:orthogonal} use also the new
+surface sources, polarized by their primitive intersection forms. Their inverse pairings are
+given by the self-dual surface projectors. Finite rows suffice by finite dimensionality of
+cohomology. The same polynomial construction of the inverse on the complement of the kernel
+therefore gives the required corrections in degrees two and six.
+
+The uncorrected representatives might act on $E_+^4$. To avoid such action, take a row onto
+$E_+^4$ from Tate lines and once-twisted transcendental surfaces and use the identical
+inverse-pairing construction with $L^0$. This supplies $e_4$ as well. Now $P(Z)$ and the two
+inverse errors are each homologically zero in $J^+$. Use their respective finite exponents
+from the first paragraph, in place of nineteen, in the interpolation and inverse
+constructions. All conclusions follow.
+
+\step{Fixed two-forms}
+We check \eqref{eq:larger} more generally with a moving curve $C$ with injective weight-one
+Higgs map in place of $E$, and an arbitrary fixed curve $C_0$ in place of $E_0$. Write $P$ for
+a smooth compactification of the product family as in Section~\ref{sec:fixed}. The fixed
+tensors involving $H^1(C_b)$ and one other factor have type $(1,1)$ by the same Higgs
+calculation as in Section~\ref{sec:constant}. They lift to compact divisor classes after
+spread and trace. The three single-curve degree-two terms lift by relative polarizations. What
+remains is
+\[
+  H^1(C_0)\otimes H^1(D_b)^{\pi_1}.
+\]
+Lift the second factor to degree one of a smooth projective compactification of the $D$ family
+by global invariant cycles. Take its product with the first factor on a common smooth model.
+These classes come from products of curves by degree-preserving correspondences, since first
+cohomology is supplied by curves and cup product by the diagonal. The part of degree two of a
+product of curves outside its transcendental summand is algebraic. Hence the resulting classes
+belong to $E_+^2$ on that model and on $P$ after pushforward.
+
+In \eqref{eq:trace} the exceptional term in degree two is a divisor class and all maps
+preserve the enlarged image spaces. Replacing $b$ there by a lift with the same fibre
+restriction proves \eqref{eq:larger} on $X$. The argument of Section~\ref{sec:constant} in
+degree three also works for $C,C_0$. This proves the remaining assertion of
+Corollary~\ref{cor:elliptic}.
+
+\section{Fourfolds with many holomorphic three-forms}\label{sec:examples}
+
+\begin{proposition}\label{prop:examples}
+Fix a curve $B$ of genus $b\ge2$. For all sufficiently large $d_1,d_2$ there are smooth
+projective examples of Corollary~\ref{cor:elliptic} with
+\begin{equation}\label{eq:numbers}
+  \kappa(X)=2,\qquad h^{3,0}(X)=b-1+d_1+d_2.
+\end{equation}
+No product of curves and surfaces rationally dominates these examples. They are not smooth
+four-dimensional ample complete intersections in products of curves and surfaces.
+\end{proposition}
+
+\begin{proof}
+\emph{Construction.} Choose line bundles $M_i$ of degrees $d_i$ and Weierstrass fibrations
+$R_i\to B$ with coefficients in $M_i^4,M_i^6$. Choose general coefficients with simple and
+disjoint discriminant divisors and nonconstant $j$-functions. For instance degrees $d_i\ge
+2b+1$ suffice. The two coefficient spaces separate first jets. Simultaneous vanishing at a
+specified point imposes two conditions. Away from that locus the discriminant equation is
+smooth in the coefficient plane, so a multiple zero also imposes two conditions before the
+point varies. The same dimension count avoids a shared zero for the two discriminants.
+Nonconstant $j$ follows from the nodal fibres. The surfaces are smooth with at worst
+irreducible nodal fibres by the local Weierstrass equation.
+
+Write $r_i\colon R_i\to B$ for the two fibrations. The disjointness of their discriminants
+makes $T=R_1\times_B R_2$ smooth. Let $t\colon T\to B$ be its structure map. Adjunction gives
+$K_{R_i/B}=r_i^*M_i$, as is also seen from the transition of the invariant differential
+$dx/y$. Consequently
+\[
+  K_T=t^*(K_B\otimes M_1\otimes M_2).
+\]
+The involution negating both elliptic coordinates acts trivially on the displayed canonical
+line. Its fixed locus is a disjoint union of smooth curves. Indeed a nontrivial involution is
+locally linearizable, and at a fixed point the invariant volume element forces two negative
+tangent eigenvalues. The local generator on the smooth-fibre locus is the base differential
+times the two invariant relative differentials, so invariance extends across the bad fibres.
+
+Blow up the fixed locus and take the quotient to obtain $k:Y\to B$. In coordinates where $x,y$
+are negated and $z$ is fixed, the quotient chart is $u=x^2,v=y/x,z$ and the volume form
+becomes $du\wedge dv\wedge dz/2$. The other chart is identical with the roles exchanged. Thus
+$Y$ is smooth with connected fibres and
+\[
+  K_Y=k^*(K_B\otimes M_1\otimes M_2),\qquad
+             h^{3,0}(Y)=b-1+d_1+d_2
+\]
+by Riemann--Roch and Stein factorization. Its general fibres are Kummer K3 surfaces. In
+particular $\kappa(Y)=1$. The two elliptic curves are geometrically nonisogenous since at a
+node of one the other has good reduction, a distinction that persists after finite covers.
+Thus the geometric generic Kummer surface has Picard rank $18$, from the two axes and the
+sixteen exceptional classes.
+
+Take a smooth surface $s:S_0\to B$ whose general fibres $D_b$ form a non-isotrivial family of
+curves of genus $g\ge2$, smooth over every bad value of $k$, and with $K_{S_0}$ ample. For an
+explicit choice take the double cover of $B\times\mathbf P^1$ branched in a general member of
+\[
+  |N^2\boxtimes\mathcal O(2g+2)|,
+                    \qquad \deg N\ge2b+1 .
+\]
+Bertini gives smooth branch and the finitely many specified slices can be required to have
+simple branch. Evaluation at two other points is surjective. Two general branch configurations
+are inequivalent under $\operatorname{PGL}_2$, giving non-isotriviality by uniqueness of the
+hyperelliptic pencil. The double-cover canonical bundle is the pullback of $(K_B\otimes
+N)\boxtimes\mathcal O(g-1)$, which is ample.
+
+Put $X=Y\times_B S_0$ with projections $q:X\to S_0$ and $p:X\to Y$. It is smooth since at
+least one map to the base is smooth over every point. By adjunction on the fibre product
+\[
+  K_X=q^*(K_{S_0}\otimes s^*(M_1\otimes M_2)).
+\]
+The line bundle downstairs is ample, and $q$ has connected fibres. This proves $\kappa(X)=2$.
+In particular the general fibre over $B$ has Kodaira dimension one, by its product
+description.
+
+\step{Holomorphic forms}
+The restriction of every holomorphic three-form to a general fibre over $B$ is zero by
+\eqref{eq:restriction}, since divisor support excludes type $(3,0)$. Over the smooth open the
+cotangent sequence thus writes it as a base differential times a relative two-form. On
+$Y_b\times D_b$ all such two-forms come from $Y_b$. By base change for the spaces of forms,
+the original three-form is pulled back from a regular three-form on $Y$ over that open.
+
+This rational form extends on $Y$. One general fact used here is that a rational form on a
+smooth variety which pulls back to a regular form under a proper dominant morphism from a
+smooth variety is regular. Cut the source to a generically finite multisection. At a divisor
+downstairs choose a divisorial valuation above it. With local parameters $t=u^e$ after an
+étale change, a polar coefficient of a tangential term stays polar, and a term containing $dt$
+with pole order $m\ge1$ has order $-em+e-1<0$. Tangential parameters remain independent by
+characteristic zero. This proves the assertion at codimension one and hence everywhere. It
+follows that $H^{3,0}(X)=p^*H^{3,0}(Y)$, proving \eqref{eq:numbers}.
+
+All one-forms on $X$ come from $S_0$. Over the smooth locus of $q$ the relative restriction is
+zero since the K3 fibre has no one-forms, and connected fibres and the extension argument give
+the assertion. For two-forms use \eqref{eq:restriction} on the morphism to $B$. Over the
+smooth open any two-form is a base differential times a relative one-form on $Y_b\times D_b$,
+hence is pulled back from $S_0$. Consequently
+\[
+  H^{1,0}(X)\wedge H^{2,0}(X)=0,\qquad H^{3,0}(X)\ne0.
+\]
+In a product of curves and surfaces every holomorphic three-form is a sum of such wedges by
+Künneth. Weak Lefschetz gives the same conclusion for a smooth four-dimensional complete
+intersection of ample divisors there. If there are $c>0$ defining divisors, the complement has
+a cover by $c$ affine opens with affine intersections of dimension $4+c$. Its cohomology
+vanishes above $(4+c)+(c-1)$ by the affine vanishing theorem and the spectral sequence of the
+cover. Duality gives compactly supported vanishing through degree four, hence restriction is
+an isomorphism through degree three. This excludes such a presentation.
+
+\step{Exclusion of product domination}
+Suppose a product of curves and surfaces dominates $X$ rationally. Its composite to $B$
+factors through one factor $P_1$. To see this, a nonconstant map to a curve of genus at least
+two pulls back an isotropic space of one-forms of dimension at least two. In a direct sum of
+the factor spaces any such subspace is contained in one summand. Indeed if one vector has two
+nonzero components, vanishing of its mixed wedges forces every other vector to be proportional
+to it. Restriction to the other factors now has zero differential. The same argument applies
+to rational maps by extension of forms on smooth models.
+
+Write $Q$ for the product of the other factors. For general $a\in P_1$ the induced rational
+map from $Q$ to the curve $D_{b(a)}$ must be constant. Otherwise a fixed smooth curve section
+of $Q$ dominates the varying curves for general $a$. Such a section can be chosen by taking a
+general complete intersection through the domain of definition transverse to one nonconstant
+map, since nonconstancy on that section persists on an open in $a$. We explain why such maps
+would force local triviality.
+
+Shrink the parameter open so the maps from the fixed curve $C_0$ are morphisms. This is
+possible by properness of $C_0$ and extension on the generic smooth curve. For each tangent
+vector, differentiating the family of maps splits the pullback of the target tangent extension
+along $C_0$. Thus the target Kodaira--Spencer class pulls back to zero in
+$H^1(C_0,\varphi^*T_{D_{b(a)}})$. Pullback is injective by trace for the finite morphism
+$\varphi:C_0\to D_{b(a)}$.
+
+Since $P_1\to B$ is generically submersive, the Kodaira--Spencer map of the family of curves
+vanishes on an open of $B$. On a smaller analytic disk the base vector field then lifts by the
+tangent sequence, cohomology and base change, and the vanishing of first cohomology of
+coherent sheaves on a disk. Its flow identifies nearby fibres by properness. This contradicts
+variation of the branch configurations. The assertion is immediate if $Q$ is a point. Hence
+the map to $S_0$ factors through $P_1$, which must be a surface generically finite over $S_0$.
+
+Dominance and the generic finiteness of $P_1\dashrightarrow S_0$ imply that for general $a$
+there is a dominant rational map $\phi_a\colon Q\dashrightarrow Y_{b(a)}$. To obtain a
+correspondence of degree zero, choose a \emph{fixed} smooth surface section $i\colon
+S\hookrightarrow Q$ such that $\psi_a=\phi_a|_S$ is generically finite for general $a$. If
+$\dim Q=2$ take $S=Q$. Otherwise choose a complete intersection transverse to a general fibre
+of one $\phi_a$ at a smooth point of that map. The full-rank condition persists for general
+$a$.
+
+After shrinking the parameter open, the graphs of the restricted maps form a family of cycles.
+They give a morphism of variations whose fibre map is
+\[
+ H^2(Q)\xrightarrow{\ i^*\ } H^2(S)
+         \xrightarrow{\ (\psi_a)_*\ } H^2(Y_{b(a)}).
+\]
+For $\omega\in H^{2,0}(Y_{b(a)})$ we have $i^*\phi_a^*\omega=\psi_a^*\omega$, as one sees on
+the domain of definition. Trace on a resolution gives
+$(\psi_a)_*i^*\phi_a^*\omega=(\deg\psi_a)\omega$. Thus the map from the constant variation
+$H^2(Q)$ surjects on the top Hodge line. Functoriality forces its Higgs map to vanish. Yet on
+the Kummer surface the second Higgs map is nonzero by the calculation following
+Corollary~\ref{cor:elliptic} and the quotient description in Section~\ref{sec:kummer}. This
+persists after dominant change of parameter in characteristic zero, a contradiction.
+\end{proof}
+
+\step{A numerical example}
+On the genus-two double cover $\lambda:B\to\mathbf P^1$ branched at $0,1,\ldots,5$, take
+$M_i=\lambda^*\mathcal O(m_i)$ for $m_1=3,m_2=4$. Pull back the Weierstrass coefficients
+$a_i=X_0^{4m_i}$ and $b_i=c_i X_1^{6m_i}$ with $c_1=1,c_2=2$. In the affine coordinate
+$x=X_0/X_1$ the discriminants up to a nonzero scalar are $4x^{36}+27$ and $4x^{48}+108$. The
+nonzero constant terms give squarefreeness. At a common root, $(x^{36})^4=(x^{48})^3$ would
+equate a positive real number to a negative one. Neither polynomial vanishes at the six branch
+points, and their homogenizations are nonzero at infinity. The two $j$-functions are
+nonconstant.
+
+Formula~\eqref{eq:numbers} gives $h^{3,0}=15$. Independently the canonical sections on $Y$ are
+the sections of $\lambda^*\mathcal O(8)$, of dimension $9+6$ since $\lambda_*\mathcal
+O_B=\mathcal O\oplus\mathcal O(-3)$.
+
+\subsection{An explicit direct summand of degree three}\label{sec:summand}
+
+Character projectors for powers of elliptic curves and their interpretation in terms of
+parabolic cohomology are classical in the modular case~\cite{Scholl,GM}. For the geometry of
+associated Kummer fibrations see Kapustka and Kapustka~\cite{KK}, and for Hodge numbers of
+desingularized fibre products of elliptic surfaces see Schoen~\cite{Sc}. Here the two elliptic
+families can be unrelated. We use the two sign characters on the threefold $T$ and give the
+Chow maps, with their normalization for the chosen $L$, that split this summand into the
+fourfold $X$.
+
+Let $\iota_1,\iota_2$ be the individual inversions on $T$. Use their graphs to form
+\[
+  \eta=\tfrac14(1-\iota_1)(1-\iota_2)
+                      \in\CH^3(T^2).
+\]
+This is a self-transpose idempotent. Write $\nu:\widetilde T\to T$ for the blowup and
+$h:\widetilde T\to Y$ for the quotient. With $p:X\to Y$ as above and $\delta$ the degree of
+$L$ on a general fibre of $p$, set
+\begin{equation}\label{eq:split}
+  u=\tfrac12 p^* h_*\nu^*\eta,\qquad
+ G=\tfrac2\delta uu^t\in\CH^3(X^2),\qquad
+ e=G L\in\CH^4(X^2).
+\end{equation}
+We have $u^t L u=(\delta/2)\eta$ and $u^t u=0$ in Chow. Indeed $p_* Lp^*=\delta$, $p_*p^*=0$,
+and $h^*h_*$ is the sum of the identity and the lifted simultaneous inversion. That inversion
+fixes $\nu^*\eta$, and $\nu_*\nu^*=1$. Thus $G L G=G$, $G^2=0$ and $e^2=e$. The maps $u$ and
+$(2/\delta)u^t L$ identify $(T,\eta)$ with $(X,e)$, with the projectors understood on both
+sides. Formula~\eqref{eq:pair} makes the pair $e,e^t$ orthogonal if desired.
+
+\step{Realization of the summand}
+We compute the cohomology of $(T,\eta)$. Let $j:U\hookrightarrow B$ be the complement of the
+two discriminants, $n=12(d_1+d_2)$ the number of punctures, and $\Vsys$ the rank-four tensor
+of Section~\ref{sec:kummer}. The simultaneous negative eigenspace for the two individual
+involutions on $R^k t_*\Q$ vanishes for $k\ne2$ and equals $j_*\Vsys$ for $k=2$. Indeed proper
+base change and Künneth reduce this to the individual fibres. At a simple node the
+specialization from the nodal curve identifies its $H^1$ with the invariant line.
+Topologically the nodal curve is obtained by collapsing the vanishing circle, and the
+transvection fixes precisely the classes annihilating that circle. The other curve is smooth
+there. Inversions act trivially in degrees zero and two and negatively in degree one.
+
+There are no fixed tensors. Both elliptic systems are irreducible over $\Q$ by the
+invariant-line argument in the proof of Proposition~\ref{prop:monodromy}, and their local
+monodromies at a node of the first family have different orders. The same holds for the dual.
+Consequently $H^0(B,j_*\Vsys)=0$ and $H^2(B,j_*\Vsys)=H_c^2(U,\Vsys)=0$, the latter by duality
+and the skyscraper quotient of $j_!\Vsys$ in $j_*\Vsys$. Leray in this eigenspace leaves only
+\begin{equation}\label{eq:parabolic}
+  \eta H^3(T)=H^1(B,j_*\Vsys),\qquad
+         \dim \eta H^3(T)=8(b-1)+2n.
+\end{equation}
+Indeed the Euler characteristic is $4(2-2b-n)+2n$ since each invariant stalk has dimension
+two. The right-hand side of \eqref{eq:parabolic} is parabolic cohomology, the image of
+$H_c^1(U,\Vsys)$ in $H^1(U,\Vsys)$. In fact the skyscraper quotient of $j_!\Vsys$ in
+$j_*\Vsys$ gives surjectivity from compact supports, and Leray for $j$ gives the injection
+into open cohomology. The compact realization on the left supplies the Hodge structure in
+\eqref{eq:parabolic}.
+
+Both inversions negate $H^{3,0}(T)$ by the canonical bundle calculation. Hence the image of
+$e$ contains all of $H^{3,0}(X)$ by \eqref{eq:numbers} and \eqref{eq:split}. In the numerical
+example the image of $e$ has dimension $344$ and Hodge numbers $(15,157,157,15)$. Indeed
+$n=168$ and $344/2-15=157$. The number $344$ measures this particular summand. We make no
+identification with the full third Betti number or the dimension modulo coniveau one.
+
+\step{Comparison with the generic inverse}
+We can use $G$ itself for $D_0$ in Section~\ref{sec:absolute} on these examples. All maps in
+\eqref{eq:split} are over $B$. On the generic Kummer surface use the projector
+\[
+  \tau'=\tfrac12 h_*\nu^*\eta\nu_* h^*
+\]
+with the maps restricted to the generic fibre. The same graph identities give symmetry and
+idempotence. The elliptic curves are not geometrically isogenous since the incompatible local
+monodromies persist after finite covers. The mixed tensor therefore has no geometric divisor
+classes by the description of divisors on a product of curves. Thus $\tau'$ realizes precisely
+the transcendental part and kills divisors and the fundamental class by the argument of
+Section~\ref{sec:generic}. On the generic fibre the relative composite defining $uu^t$ equals
+$\tfrac12 p^*\tau' p_*$. Hence the relative representative of $G$ restricts to
+\eqref{eq:product} with $\tau'$ in place of $\tau_S$. The support argument in
+\eqref{eq:boundary} applies unchanged.
+
+\Needspace{11\baselineskip}
+\section{Further consequences}\label{sec:consequences}
+
+\begin{corollary}[Geometric generic Kummer fibres]\label{cor:twists}
+Let $X\to S\to B$ be dominant morphisms with geometrically integral generic fibres, where $S$
+is a smooth projective surface. Suppose the geometric generic fibre over $S$ is rationally
+dominated by a product of elliptic curves whose two $j$-invariants are algebraic over $\C(B)$,
+with at least one nonconstant. Then the conclusions of Theorem~\ref{thm:main} hold. This
+includes domination by the associated Kummer surface.
+\end{corollary}
+
+\begin{proof}
+Take a finite extension of $\C(S)$ defining the curves, the invariants and the rational map.
+Over the relative algebraic closure of $\C(B)$ in that extension choose elliptic models with
+the prescribed invariants. After a further finite extension they become isomorphic to the
+original pair. Take the relative algebraic closure of $\C(B)$ again, and let $B'$ be its
+smooth projective curve. It is finite over $B$. A smooth projective surface model of the final
+extension maps after resolution to $B'$ with geometrically integral generic fibre, a curve. On
+a smooth open this is $D$ in Corollary~\ref{cor:elliptic}. The isomorphisms and domination
+spread there as a rational map, proving the assertion by Corollary~\ref{cor:elliptic}
+including Sections~\ref{sec:constant} and~\ref{sec:enlarge}. In particular twists in the
+second surface parameter need not descend to the pencil.
+\end{proof}
+
+The same argument works when the generic surface over $S$ becomes isomorphic after a finite
+extension to a K3 surface defined over a finite extension of $\C(B)$ whose second Higgs map is
+nonzero. Use that surface for $Y$ in Theorem~\ref{thm:main}. In this case no elliptic
+presentation is needed.
+
+\begin{corollary}[Abelian sources]\label{cor:abelian}
+Suppose after finite base change the generic threefold is rationally dominated by an abelian
+scheme of relative dimension $a\ge3$ over an open curve. Suppose its weight-one Higgs map is
+injective at a general point. Then the conclusions of Theorem~\ref{thm:main} hold.
+\end{corollary}
+
+\begin{proof}
+On the geometric generic fibre a product of three curves rationally dominates the target. In
+fact, at a point of submersivity of the map from the abelian variety select three tangent
+directions with independent images. Translate them to the origin, cut smooth curves through it
+with these tangent lines by Bertini with first jets, and use addition followed by translation
+and the given map. Thus Lemma~\ref{lem:generic} supplies the generic inverses.
+
+Write $V$ for the first cohomology system of the abelian scheme. In degree two the second
+Higgs map on the top part of $\bigwedge^2 V$ is twice the exterior square of the weight-one
+map, hence injective. The fixed part there has no holomorphic two-forms. The fixed part of
+$\bigwedge^3 V$ embeds by antisymmetrization into $\bigwedge^2 V\otimes V$. Contracting as in
+\eqref{eq:contraction} shows that it lies in the tensor of a finite-monodromy divisor system
+with $V$. After trivializing the first factor there are no fixed vectors in $V$, by
+injectivity of its weight-one Higgs map and complex conjugation. Thus the fixed third
+cohomology is zero.
+
+In \eqref{eq:trace} take $P$ to be a smooth compactification of the abelian family and replace
+$r_*$ throughout by $r_*H^{a-3}$, where $H$ is very ample on the resolution $Z$. Then $n$ is
+the positive degree of $H^{a-3}$ on a general fibre of $r$, by the projection formula.
+Intersecting the properly supported error with $a-3$ general members of $|H|$ leaves support
+of dimension at most three before pushing to $X$. Restriction to the general fibre of $B$
+commutes with these operations. The fixed-part calculations therefore give
+\eqref{eq:restriction}, and Proposition~\ref{prop:lifting} applies.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\subsection{An independent second elliptic parameter}\label{sec:independent}
+
+Local monodromy at a single point can exclude a fixed tensor even when
+the two elliptic moduli are algebraically independent.
+
+\begin{proposition}[A monodromy criterion]\label{prop:monodromy}
+Let $f\colon X\to B$ be as in Section~\ref{sec:intro}.
+On an open $U'$ of a finite cover of $B$, let $E$ be a non-isotrivial elliptic
+family and $y\colon Y\to U'$ a smooth projective family of surfaces. Assume
+there is a dominant rational map $E\times_{U'}Y\dashrightarrow X$ over $B$.
+Suppose that the map is invariant under $(-1,\sigma)$ for a fibrewise involution
+$\sigma$ of $Y$ acting as $-1$ on holomorphic two-forms. Assume that at one puncture of the
+covering curve the local monodromy on $H^1(E_b)$ has infinite order and that on $H^2(Y_b)$ has
+finite order. Then the conclusions of Theorem~\ref{thm:main} hold. If also $\sigma$ fixes all
+holomorphic one-forms, then $H^3(X)=N^1H^3(X)$.
+\end{proposition}
+
+\begin{proof}
+Write $V_E$ for the elliptic first cohomology system. It is irreducible over $\Q$. An
+invariant rational line would meet the integral lattice in a rank-one lattice, hence would be
+fixed pointwise after a double cover. The fixed part is a Hodge structure of weight one, so
+its dimension would have to be two. This contradicts the infinite local monodromy, which
+persists after taking positive powers.
+
+There is no fixed tensor in $V_E\otimes R^2y_*\Q$. Such a nonzero tensor would give an
+injection $V_E^\vee\to R^2y_*\Q$ of local systems by irreducibility. A positive power of a
+loop at the chosen puncture acts trivially on the target and nontrivially on the source, a
+contradiction. The two other Künneth positions in degree three give supported lifts exactly as
+in Lemma~\ref{lem:fixed}. Thus \eqref{eq:trace} gives the second assertion of
+\eqref{eq:restriction}.
+
+The restriction of a pulled-back holomorphic two-form is fixed by monodromy and by
+$(-1,\sigma)$. The pure surface term is killed by the involution condition. The mixed term is
+zero by the first elliptic Higgs map, as in Lemma~\ref{lem:fixed}. This gives the first
+assertion of \eqref{eq:restriction}, using \eqref{eq:trace}, and Lemma~\ref{lem:generic} and
+Proposition~\ref{prop:lifting} apply.
+
+If $\sigma$ fixes the one-forms, $(-1,\sigma)$ acts by $-1$ on both summands
+of $H^{2,0}(E_b\times Y_b)$. Injectivity of pullback along the generically finite
+rational map on general fibres gives $H^{2,0}(F_b)=0$. Thus $R^2 f_*\Q$ is
+generically divisorial. By Section~\ref{sec:leray} the compact classes entering
+the left term of \eqref{eq:leray} for $i=3$ have divisor support. The second
+equality of \eqref{eq:restriction} now gives $H^3(X)=N^1H^3(X)$.
+\end{proof}
+
+\step{A family over a surface}
+Take a non-isotrivial elliptic surface over $B$ with a nodal fibre at $b_0$, and a Weierstrass
+family over $B\times C$ for another smooth projective curve $C$. Use coefficients in the
+fourth and sixth powers of an exterior product of sufficiently positive line bundles. Choose
+them so the discriminant on $\{b_0\}\times C$ has simple zeros. Restriction of coefficients to
+the slice is surjective, so the jet argument in Section~\ref{sec:examples} applies. The
+Weierstrass surfaces $Y_b$ are then smooth for $b$ near $b_0$, including $b_0$. The second
+elliptic modulus varies on the general $C$-slice and is algebraically independent of the
+first. Form the simultaneous inversion quotient over the surface and take a smooth projective
+resolution over $B$. Its geometric generic fibre over the surface is birational to a Kummer
+surface.
+
+Inversion on $Y_b$ acts as $-1$ on two-forms by the relative cotangent sequence over $C$.
+Every one-form comes from $C$ because its restriction to the moving elliptic fibres is fixed
+by monodromy and has zero Higgs image, hence vanishes. Descent and extension of the base form
+follow as in Section~\ref{sec:examples}. Thus inversion fixes the one-forms. The nodal
+degeneration of the first family gives an infinite transvection by Picard--Lefschetz, while
+the smooth family of surfaces has trivial monodromy there. Proposition~\ref{prop:monodromy}
+therefore gives $H^3(X)=N^1H^3(X)$ and in particular $h^{3,0}(X)=0$.
+
+\Needspace{11\baselineskip}
+\section{Limits of the construction and verification}\label{sec:scope}
+
+\step{The fixed part}
+With two independent elliptic parameters, one can try using the map to the first parameter
+curve as in Proposition~\ref{prop:monodromy}. In that setting the remaining term to study is
+\[
+  \operatorname{Hom}_{\pi_1}(V_E^\vee,R^2 y_*\Q).
+\]
+The local monodromy test excludes this term. If the surface system has infinite local
+monodromy at every pole of the elliptic modulus, that test may be inconclusive. Even the
+presence of a copy of $V_E^\vee$ in the underlying local system does not decide the issue. The
+diagonal calculation in Section~\ref{sec:constant} illustrates how another pairing can produce
+the required divisor. What \eqref{eq:restriction} asks for is an actual lift to compact
+cohomology with support. A statement about Hodge types alone would leave this step open.
+
+\step{The base morphism}
+The support estimate in \eqref{eq:boundary} uses a morphism from the given fourfold. For a
+base of positive genus a rational map to the base extends. Indeed a resolution by smooth
+blowups has fibres connected by chains of rational curves, all of which map to points on the
+base. The graph over the original normal variety is therefore finite and birational over it.
+For a rational pencil with indeterminacies, applying the argument on its resolution provides
+projectors on that resolution. Returning them to the original fourfold can introduce a map
+through a twisted surface motive, for which the nilpotence bound of Lemma~\ref{lem:ideal}
+gives no conclusion.
+
+\step{The middle projector}
+The missing kernel equality in codimension two is precisely
+\[
+  (\pi_4)_*\CH^2(X)_{\homs}=0 .
+\]
+The other two possibly nonzero projectors there are $\pi_2$ and $\pi_3$, whose images are
+homologically trivial in codimension two. The nilpotence arguments concern endomorphisms
+factoring through specified motives. They impose no general vanishing on the homologically
+trivial cycles of the complementary degree-four motive.
+
+\step{Scope of the finite checks}
+The companion program \texttt{verify.py} computes the seven codimensions for
+\eqref{eq:boundary}. It takes the relations \eqref{eq:boundary} and their transposes as
+inputs. By reducing noncommutative words it checks \eqref{eq:pair} in the two corners, all 25
+products of the five resulting residues, their sum and transposes, and both projected
+inverses. Its comparisons of unequal reduced expressions serve only as regression tests. The
+equalities follow from individual reduction steps and require no uniqueness of normal forms.
+
+For the interpolation conditional on \eqref{eq:nilpotent}, the program checks the coefficients
+of orders zero through eighteen at each of the nine roots for each of the nine polynomials,
+together with their sum and reflection symmetry. It also tests degree inequalities in a finite
+range of twists, selected exponents for the larger ideal, sample Higgs maps, contractions and
+transvections, and the group algebra and numerical calculations in Section~\ref{sec:examples}.
+The Chow relations \eqref{eq:boundary}, the nilpotence assertion \eqref{eq:nilpotent}, the
+geometric support arguments and the kernel statements are proved in the text. The computations
+supply no geometric or rational-equivalence certificates.
+
+\section*{Author contributions and acknowledgments}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\small
+\begin{thebibliography}{GHMA}
+\setlength{\itemsep}{.16em plus .04em minus .04em}
+\setlength{\parsep}{0pt}
+
+\bibitem[De]{De}
+P.~Deligne, \doi{10.1007/BF02684692}{Théorie de Hodge II},
+Publ. Math. Inst. Hautes Études Sci. \textbf{40} (1971), 5--57.
+
+\bibitem[Fu]{Fu}
+W.~Fulton, \doi{10.1007/978-1-4612-1700-8}{Intersection Theory}, second ed.,
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~2, Springer, 1998.
+
+\bibitem[GHM]{GHM}
+B.~B.~Gordon, M.~Hanamura and J.~P.~Murre,
+\doi{10.1016/S1631-073X(02)02506-2}{Chow--Künneth projectors for modular varieties},
+C.~R. Math. Acad. Sci. Paris \textbf{335} (2002), no.~9, 745--750.
+
+\bibitem[GHMA]{GHMA}
+B.~B.~Gordon, M.~Hanamura and J.~P.~Murre,
+\doi{10.1515/crll.2005.2005.580.139}{Absolute Chow--Künneth projectors for modular varieties},
+J.~Reine Angew. Math. \textbf{580} (2005), 139--155.
+
+\bibitem[GM]{GM}
+B.~B.~Gordon and J.~P.~Murre,
+\doi{10.1515/crll.1999.069}{Chow motives of elliptic modular threefolds},
+J.~Reine Angew. Math. \textbf{514} (1999), 145--164.
+
+\bibitem[KMP]{KMP}
+B.~Kahn, J.~P.~Murre and C.~Pedrini,
+\doi{10.1017/CBO9781107325968.009}{On the transcendental part of the motive of a surface},
+in \emph{Algebraic Cycles and Motives}, vol.~2, London Math. Soc. Lecture Note Ser.,
+vol.~344, Cambridge University Press, 2007, 143--202.
+
+\bibitem[KK]{KK}
+G.~Kapustka and M.~Kapustka,
+\doi{10.1142/S0129167X09005339}{Fiber products of elliptic surfaces with section and
+associated Kummer fibrations}, Int. J. Math. \textbf{20} (2009), no.~4, 401--426.
+
+\bibitem[Ki]{Ki}
+S.-I.~Kimura, \doi{10.1007/s00208-004-0577-3}{Chow groups are finite dimensional, in some sense},
+Math. Ann. \textbf{331} (2005), no.~1, 173--201.
+
+\bibitem[MS]{MS}
+S.~Müller-Stach and M.~Saito,
+\doi{10.1515/crelle.2011.119}{Relative Chow--Künneth decompositions for morphisms of threefolds},
+J.~Reine Angew. Math. \textbf{666} (2012), 141--161.
+
+\bibitem[MuS]{MuS}
+J.~P.~Murre, \doi{10.1515/crll.1990.409.190}{On the motive of an algebraic surface},
+J.~Reine Angew. Math. \textbf{409} (1990), 190--204.
+
+\bibitem[MuI]{MuI}
+J.~P.~Murre, \doi{10.1016/0019-3577(93)90038-Z}{On a conjectural filtration on the Chow
+groups of an algebraic variety I}, Indag. Math. (N.S.) \textbf{4} (1993), no.~2, 177--188.
+
+\bibitem[MuII]{MuII}
+J.~P.~Murre, \doi{10.1016/0019-3577(93)90039-2}{On a conjectural filtration on the Chow
+groups of an algebraic variety II}, Indag. Math. (N.S.) \textbf{4} (1993), no.~2, 189--201.
+
+\bibitem[Sc]{Sc}
+C.~Schoen, \doi{10.1090/proc/16803}{Hodge numbers of desingularized fiber products
+of elliptic surfaces}, Proc. Amer. Math. Soc. \textbf{152} (2024), no.~8, 3215--3228.
+
+\bibitem[Sch]{Scholl}
+A.~J.~Scholl, \doi{10.1007/BF01231194}{Motives for modular forms},
+Invent. Math. \textbf{100} (1990), 419--430.
+
+\bibitem[T14]{T14}
+S.~G.~Tankeev, \doi{10.1070/IM2014v078n01ABEH002684}{On the standard conjecture
+for complex 4-dimensional elliptic varieties and compactifications of Néron minimal models},
+Izv. Math. \textbf{78} (2014), no.~1, 169--200.
+
+\bibitem[T15]{T15}
+S.~G.~Tankeev, \doi{10.1070/IM2015v079n01ABEH002738}{On the standard conjecture and
+the existence of a Chow--Lefschetz decomposition for complex projective varieties},
+Izv. Math. \textbf{79} (2015), no.~1, 177--207.
+
+\bibitem[T19]{T19}
+S.~G.~Tankeev, \doi{10.1070/IM8754}{On the standard conjecture for a fibre product
+of three elliptic surfaces with pairwise-disjoint discriminant loci},
+Izv. Math. \textbf{83} (2019), no.~3, 613--653.
+
+\bibitem[T24]{T24}
+S.~G.~Tankeev, \doi{10.4213/im9481e}{On the standard conjecture for a fourfold
+with 1-parameter fibration by Abelian varieties},
+Izv. Math. \textbf{88} (2024), no.~2, 339--368.
+
+\bibitem[V13]{V13}
+C.~Vial, \href{https://nyjm.albany.edu/j/2013/19-38p.pdf}{\emph{Projectors on the
+intermediate algebraic Jacobians}}, New York J. Math. \textbf{19} (2013), 793--822.
+
+\bibitem[V15]{Vi}
+C.~Vial, \doi{10.1090/S1056-3911-2014-00616-0}{Chow--Künneth decomposition for 3- and
+4-folds fibred by varieties with trivial Chow group of zero-cycles},
+J.~Algebraic Geom. \textbf{24} (2015), no.~1, 51--80.
+
+\bibitem[V17]{V17}
+C.~Vial, \doi{10.2748/tmj/1498269623}{Remarks on motives of abelian type},
+Tohoku Math. J. (2) \textbf{69} (2017), no.~2, 195--220.
+
+\bibitem[Vo]{Vo}
+C.~Voisin, \doi{10.1017/CBO9780511615344}{Hodge Theory and Complex Algebraic Geometry I}
+and \doi{10.1017/CBO9780511615177}{II}, Cambridge Studies in Advanced Mathematics,
+vols.~76 and 77, Cambridge University Press, 2002 and 2003.
+
+\bibitem[WP1]{WP1}
+P.~Wu and Q.~Peng, \emph{Chow--Künneth projectors on threefolds from holomorphic
+two-forms}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.25713528}{doi:10.5281/zenodo.25713528}.
+
+\bibitem[WP2]{WP2}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/murre-chow-kunneth-decomposition-positive-characteristic-threefolds}{\emph{Self-dual
+Chow--Künneth decompositions for threefolds of Kodaira dimension two in positive
+characteristic}}, preprint, 2026.
+
+\end{thebibliography}
+\endgroup
+\end{document}
